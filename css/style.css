@@ -602,6 +602,66 @@ nav a.active {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+/* ILP Cluster Cards — Modern & Clean */
+.ilp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 4px solid var(--primary);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfefe 100%);
+}
+
+.ilp-card[data-klaster="klaster-1"] { border-top-color: #0f766e; }
+.ilp-card[data-klaster="klaster-2"] { border-top-color: #0284c7; }
+.ilp-card[data-klaster="klaster-3"] { border-top-color: #0d9488; }
+.ilp-card[data-klaster="klaster-4"] { border-top-color: #d97706; }
+.ilp-card[data-klaster="lintas"]    { border-top-color: #2563eb; }
+
+.ilp-coord-box {
+  background: #f4f8f8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.ilp-coord-box span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.ilp-unit-title {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.ilp-staff-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ilp-staff-chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid #dbe5e8;
+  border-radius: 8px;
+  padding: 3px 9px;
+  line-height: 1.4;
+}
+
 /* Alur Pelayanan Step Cards & Unit Tags */
 .step-card {
   position: relative;
@@ -1166,7 +1226,8 @@ footer a:hover {
     gap: 14px !important;
   }
 
-  .unit-tag {
+  .unit-tag,
+  .ilp-staff-chip {
     border-color: #94a3b8;
     background: #ffffff;
   }
