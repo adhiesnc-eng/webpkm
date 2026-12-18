@@ -1,53 +1,31 @@
 {
   "terakhir_diperbarui": "18 Desember 2026",
-  "zona_waktu": "WITA",
-  "jam_operasional_ringkas": [
-    { "hari": "Senin – Kamis", "jam": "08.00 – 12.00 WITA" },
-    { "hari": "Jumat", "jam": "08.00 – 11.30 WITA" },
-    { "hari": "UGD & Persalinan", "jam": "24 Jam Setiap Hari" }
-  ],
-  "jadwal_layanan": [
+  "kepala_puskesmas": {
+    "nama": "SUKO HARIANTO, S.KEP.Ns",
+    "jabatan": "Kepala UPTD Puskesmas Sampanahan",
+    "instansi": "Dinas Kesehatan Kabupaten Kotabaru",
+    "catatan": "Memimpin penyelenggaraan upaya kesehatan masyarakat (UKM) dan upaya kesehatan perorangan (UKP) di wilayah kerja UPTD Puskesmas Sampanahan."
+  },
+  "kelompok_nakes": [
     {
-      "unit": "UGD & Ruang Persalinan",
-      "hari": "Senin – Minggu",
-      "jam": "24 Jam",
-      "kategori": "24jam",
-      "keterangan": "Pelayanan kegawatdaruratan & rujukan ambulans"
+      "profesi": "Dokter",
+      "peran": "Pelayanan medis umum, penanganan kegawatdaruratan/UGD, dan konsultasi klinis."
     },
     {
-      "unit": "Poli Umum & Lansia",
-      "hari": "Senin – Jum'at",
-      "jam": "08.00 – 12.00 WITA",
-      "kategori": "poli",
-      "keterangan": "Pemeriksaan kesehatan umum & penyakit tidak menular"
+      "profesi": "Perawat",
+      "peran": "Asuhan keperawatan rawat jalan, UGD 24 jam, gawat darurat, dan dukungan rujukan."
     },
     {
-      "unit": "Poli KIA, KB & Imunisasi",
-      "hari": "Senin – Jum'at",
-      "jam": "08.00 – 12.00 WITA",
-      "kategori": "poli",
-      "keterangan": "Pemeriksaan kehamilan (ANC), nifas, KB, dan imunisasi dasar"
+      "profesi": "Bidan",
+      "peran": "Pelayanan KIA/KB, kesehatan reproduksi, persalinan, imunisasi, dan pelayanan desa."
     },
     {
-      "unit": "Poli Gigi & Mulut",
-      "hari": "Senin – Jum'at",
-      "jam": "08.00 – 12.00 WITA",
-      "kategori": "poli",
-      "keterangan": "Pelayanan kesehatan gigi dan mulut"
+      "profesi": "Tenaga Kefarmasian & Analis Lab",
+      "peran": "Pengelolaan dan penyerahan obat/resep serta pemeriksaan laboratorium penunjang."
     },
     {
-      "unit": "Laboratorium & Farmasi",
-      "hari": "Senin – Jum'at",
-      "jam": "Mengikuti Jam Poli",
-      "kategori": "poli",
-      "keterangan": "Pemeriksaan penunjang & pelayanan obat"
-    },
-    {
-      "unit": "Cek Kesehatan Gratis (CKG)",
-      "hari": "Senin – Jum'at",
-      "jam": "08.00 – 12.00 WITA",
-      "kategori": "poli",
-      "keterangan": "Skrining kesehatan sesuai kelompok usia"
+      "profesi": "Gizi, Kesmas & Penunjang",
+      "peran": "Promosi kesehatan, gizi masyarakat, kesehatan lingkungan, pencatatan, dan administrasi."
     }
   ]
 }
