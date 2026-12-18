@@ -13,8 +13,11 @@
 
   <div class="top-bar">
     <div class="container">
-      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
-      <a href="tel:081200000000">Telepon Darurat: 0812-0000-0000</a>
+      <span>UGD &amp; Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:081200000000">Telepon: 0812-0000-0000</a>
+        <button type="button" class="btn-copy-chip" data-copy="0812-0000-0000">Salin Nomor</button>
+      </div>
     </div>
   </div>
 
@@ -51,8 +54,20 @@
   <main class="container">
     <section>
       <div class="section-header">
-        <h2 class="section-title">Jadwal Pelayanan Unit / Poli</h2>
+        <div>
+          <div class="status-pill status-ugd js-status-wita">UGD &amp; Persalinan Siaga 24 Jam</div>
+          <h2 class="section-title">Jadwal Pelayanan Unit / Poli</h2>
+        </div>
         <button type="button" id="btnPrint" class="btn btn-outline no-print">Cetak / Simpan PDF</button>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="filter-chips">
+          <button type="button" class="chip-btn active" data-jadwal-filter="all">Semua Unit</button>
+          <button type="button" class="chip-btn" data-jadwal-filter="24jam">24 Jam</button>
+          <button type="button" class="chip-btn" data-jadwal-filter="poli">Rawat Jalan / Poli</button>
+        </div>
+        <input type="text" id="searchJadwal" class="search-input" placeholder="Cari poli atau layanan...">
       </div>
 
       <div class="table-wrap">
@@ -71,36 +86,6 @@
               <td>Senin – Minggu</td>
               <td>24 Jam</td>
               <td>Pelayanan kegawatdaruratan &amp; rujukan ambulans</td>
-            </tr>
-            <tr>
-              <td><strong>Poli Umum &amp; Lansia</strong></td>
-              <td>Senin – Sabtu</td>
-              <td>08.00 – 12.00 WITA</td>
-              <td>Pemeriksaan kesehatan umum &amp; penyakit tidak menular</td>
-            </tr>
-            <tr>
-              <td><strong>Poli KIA, KB &amp; Imunisasi</strong></td>
-              <td>Senin – Sabtu</td>
-              <td>08.00 – 12.00 WITA</td>
-              <td>Pemeriksaan kehamilan (ANC), nifas, KB, dan imunisasi dasar</td>
-            </tr>
-            <tr>
-              <td><strong>Poli Gigi &amp; Mulut</strong></td>
-              <td>Senin – Sabtu</td>
-              <td>08.00 – 12.00 WITA</td>
-              <td>Pelayanan kesehatan gigi dan mulut</td>
-            </tr>
-            <tr>
-              <td><strong>Laboratorium &amp; Farmasi</strong></td>
-              <td>Senin – Sabtu</td>
-              <td>Mengikuti Jam Poli</td>
-              <td>Pemeriksaan penunjang &amp; pelayanan obat</td>
-            </tr>
-            <tr>
-              <td><strong>Cek Kesehatan Gratis (CKG)</strong></td>
-              <td>Senin – Sabtu</td>
-              <td>08.00 – 12.00 WITA</td>
-              <td>Skrining kesehatan sesuai kelompok usia</td>
             </tr>
           </tbody>
         </table>
