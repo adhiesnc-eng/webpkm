@@ -6,7 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 0. Terapkan logo PNG secara otomatis ke seluruh halaman yang memuat app.js
   applyCustomLogo(CUSTOM_LOGO_PNG);
 
-  // 1. Daftarkan Service Worker PWA & auto-reload saat versi baru aktif
+  // 1. Scroll progress bar tipis di atas layar
+  initScrollProgress();
+
+  // 2. Daftarkan Service Worker PWA & auto-reload saat versi baru aktif
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js").catch(() => {});
@@ -21,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Toggle menu mobile
+  // 3. Toggle menu mobile
   const toggleBtn = document.getElementById("navToggle");
   const navMenu = document.getElementById("mainNav");
   if (toggleBtn && navMenu) {
@@ -30,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Tandai link navigasi aktif
+  // 4. Tandai link navigasi aktif
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("#mainNav a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) {
@@ -38,34 +41,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 4. Tombol Cetak / Simpan PDF
+  // 5. Tombol Cetak / Simpan PDF
   const printBtn = document.getElementById("btnPrint");
   if (printBtn) {
     printBtn.addEventListener("click", () => window.print());
   }
 
-  // 5. Indikator Status Buka / Tutup Real-Time (WITA / UTC+8)
+  // 6. Indikator Status Buka / Tutup Real-Time (WITA / UTC+8)
   updateLiveStatusWita();
 
-  // 6. Tombol Salin Kontak Darurat + Toast Notification
+  // 7. Tombol Salin Kontak Darurat + Toast Notification
   initCopyButtons();
 
-  // 7. Tombol Back to Top & Animasi Scroll Reveal Ringan
+  // 8. Tombol Back to Top & Animasi Scroll Reveal Ringan
   initBackToTop();
   initScrollReveal();
 
-  // 8. Muat data jadwal & nakes otomatis
+  // 9. Muat data jadwal & nakes otomatis (dengan skeleton loading)
   loadJadwalPuskesmas();
   loadNakesPuskesmas();
 
-  // 9. Filter & Pencarian pada halaman Jadwal dan Edukasi
+  // 10. Filter & Pencarian pada halaman Jadwal dan Edukasi
   initJadwalFilter();
   initEdukasiFilter();
 
-  // 10. Pilihan Kartu Emoji SKM yang sinkron dengan select #skmNilai
+  // 11. Pilihan Kartu Emoji SKM yang sinkron dengan select #skmNilai
   initSkmRatingCards();
 
-  // 11. Handler Form SKM
+  // 12. Handler Form SKM
   const skmForm = document.getElementById("skmForm");
   if (skmForm) {
     skmForm.addEventListener("submit", async (e) => {
@@ -100,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 12. Handler Form Pengaduan
+  // 13. Handler Form Pengaduan
   const aduanForm = document.getElementById("aduanForm");
   if (aduanForm) {
     aduanForm.addEventListener("submit", async (e) => {
@@ -146,6 +149,23 @@ function applyCustomLogo(logoUrl) {
   if (ogImage) {
     ogImage.setAttribute("content", logoUrl);
   }
+}
+
+function initScrollProgress() {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.prepend(bar);
+
+  const update = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 function updateLiveStatusWita() {
@@ -216,7 +236,7 @@ function initBackToTop() {
 
   window.addEventListener("scroll", () => {
     btn.classList.toggle("show", window.scrollY > 320);
-  });
+  }, { passive: true });
 
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -328,12 +348,26 @@ function formatStatusPenyimpanan(hasil) {
   return bagian.length > 0 ? bagian.join(" + ") : "Terkirim";
 }
 
+function renderJadwalSkeleton(tableBody) {
+  tableBody.innerHTML = Array.from({ length: 4 }, () => `
+    <tr>
+      <td><div class="skeleton-line" style="width: 75%;"></div></td>
+      <td><div class="skeleton-line" style="width: 65%;"></div></td>
+      <td><div class="skeleton-line" style="width: 60%;"></div></td>
+      <td><div class="skeleton-line" style="width: 85%;"></div></td>
+    </tr>
+  `).join("");
+}
+
 async function loadJadwalPuskesmas() {
   const heroList = document.getElementById("heroJamList");
   const tableBody = document.getElementById("jadwalTableBody");
   const updatedEl = document.getElementById("jadwalUpdatedAt");
 
   if (!heroList && !tableBody) return;
+
+  const fallbackTableHtml = tableBody ? tableBody.innerHTML : "";
+  if (tableBody) renderJadwalSkeleton(tableBody);
 
   try {
     const res = await fetch("data/jadwal.json", { cache: "no-store" });
@@ -365,7 +399,7 @@ async function loadJadwalPuskesmas() {
       updatedEl.textContent = `Terakhir diperbarui: ${data.terakhir_diperbarui} (${data.zona_waktu || "WITA"})`;
     }
   } catch (_) {
-    // Jika dibuka tanpa web server lokal (file://), isi bawaan HTML tetap tampil
+    if (tableBody) tableBody.innerHTML = fallbackTableHtml;
   }
 }
 
@@ -409,6 +443,7 @@ async function loadNakesPuskesmas() {
         `
         )
         .join("");
+      initScrollReveal();
     }
 
     if (nakesUpdatedEl && data.terakhir_diperbarui) {
