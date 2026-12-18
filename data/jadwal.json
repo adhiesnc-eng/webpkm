@@ -15,42 +15,32 @@
     },
     {
       "unit": "Poli Umum & Lansia",
-      "hari": "Senin – Kamis",
+      "hari": "Senin – Jum'at",
       "jam": "08.00 – 12.00 WITA",
-      "hari": "Jum'at",
-      "jam": "08.00 – 11.30 WITA",
       "keterangan": "Pemeriksaan kesehatan umum & penyakit tidak menular"
     },
     {
       "unit": "Poli KIA, KB & Imunisasi",
-      "hari": "Senin – Kamis",
+      "hari": "Senin – Jum'at",
       "jam": "08.00 – 12.00 WITA",
-      "hari": "Jum'at",
-      "jam": "08.00 – 11.30 WITA",
       "keterangan": "Pemeriksaan kehamilan (ANC), nifas, KB, dan imunisasi dasar"
     },
     {
       "unit": "Poli Gigi & Mulut",
-      "hari": "Senin – Kamis",
+      "hari": "Senin – Jum'at",
       "jam": "08.00 – 12.00 WITA",
-      "hari": "Jum'at",
-      "jam": "08.00 – 11.30 WITA",
       "keterangan": "Pelayanan kesehatan gigi dan mulut"
     },
     {
       "unit": "Laboratorium & Farmasi",
-      "hari": "Senin – Kamis",
-      "jam": "Mengikuti Jam Poli",
-      "hari": "Jum'at",
-      "jam": "08.00 – 11.30 WITA",
+      "hari": "Senin – Jum'at",
+      "jam": "08.00 – 12.00 WITA",
       "keterangan": "Pemeriksaan penunjang & pelayanan obat"
     },
     {
       "unit": "Cek Kesehatan Gratis (CKG)",
-      "hari": "Senin – Kamis",
+      "hari": "Senin – Jum'at",
       "jam": "08.00 – 12.00 WITA",
-      "hari": "Jum'at",
-      "jam": "08.00 – 11.30 WITA",
       "keterangan": "Skrining kesehatan sesuai kelompok usia"
     }
   ]
