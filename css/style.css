@@ -1121,3 +1121,169 @@ footer a:hover {
     page-break-inside: avoid;
   }
 }
+/* Flowchart Alur Pelayanan */
+.flowchart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.flow-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+  min-width: 190px;
+}
+
+.flow-box {
+  background: #e0f2fe;
+  color: #0c4a6e;
+  border: 1.5px solid #38bdf8;
+  border-radius: 10px;
+}
+
+.flow-oval {
+  background: #fef9c3;
+  color: #713f12;
+  border: 1.5px solid #eab308;
+  border-radius: 999px;
+  padding: 11px 24px;
+}
+
+.flow-lab {
+  background: #fef08a;
+  color: #713f12;
+  border-color: #ca8a04;
+}
+
+.flow-end {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+}
+
+.flow-wide {
+  min-width: 240px;
+}
+
+.flow-arrow {
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.flow-branch-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 4px 0;
+}
+
+.flow-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.flow-panel strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.flow-panel ul {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.flow-panel li::before {
+  content: "• ";
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.flow-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flow-pill {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+}
+
+.flow-outcome-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.flow-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-side-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+@media (max-width: 720px) {
+  .flow-branch-2,
+  .flow-outcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-node,
+  .flow-wide {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media print {
+  .flowchart-card {
+    box-shadow: none;
+    border-color: #cbd5e1;
+    break-inside: avoid;
+  }
+}
