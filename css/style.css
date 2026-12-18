@@ -526,6 +526,7 @@ nav a.active {
   margin-top: 44px;
 }
 
+.section-header,
 .section-header-row {
   display: flex;
   flex-wrap: wrap;
@@ -540,6 +541,10 @@ nav a.active {
   letter-spacing: -0.015em;
   margin-bottom: 18px;
   color: var(--text);
+}
+
+.section-header .section-title {
+  margin-bottom: 0;
 }
 
 .grid-2 {
@@ -884,6 +889,7 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
 }
 
+.rating-grid,
 .rating-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -920,9 +926,15 @@ textarea:focus {
   box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
 }
 
+.rating-card .emoji,
 .rating-emoji {
   font-size: 1.35rem;
   line-height: 1;
+}
+
+.rating-card .label {
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 /* Alerts */
@@ -1112,6 +1124,7 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
+  .rating-grid,
   .rating-cards {
     grid-template-columns: 1fr;
   }
