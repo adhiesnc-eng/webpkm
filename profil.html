@@ -58,25 +58,29 @@
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--primary-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .ilp-staff-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .ilp-role-list {
+      display: grid;
+      gap: 8px;
     }
 
-    .ilp-staff-chip {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text);
+    .ilp-role-box {
       background: #f8fafc;
       border: 1px solid #dbe5e8;
-      border-radius: 8px;
-      padding: 3px 9px;
-      line-height: 1.4;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .ilp-role-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.83rem;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -184,12 +188,12 @@
         <div class="card">
           <span class="badge badge-soft">Klaster 2 (Ibu dan Anak)</span>
           <h3>Klaster 2 (Ibu dan Anak)</h3>
-          <p>Koordinator: Korsiana Silitabi, A.Md.Keb. Meliputi pelayanan Ibu Hamil, Bersalin, dan Nifas, Balita &amp; Anak Pra-Sekolah, serta Anak Usia Sekolah &amp; Remaja.</p>
+          <p>Koordinator: Veriana Silalahi A.Md. Keb. Meliputi pelayanan Ibu Hamil, Bersalin, dan Nifas, Balita &amp; Anak Pra-Sekolah, serta Anak Usia Sekolah &amp; Remaja.</p>
         </div>
         <div class="card">
           <span class="badge badge-soft">Klaster 3 (Dewasa &amp; Lansia)</span>
           <h3>Klaster 3 (Dewasa &amp; Lansia)</h3>
-          <p>Koordinator: Dr. Alfan Sorria, MMRS. Meliputi pelayanan kesehatan Usia Dewasa dan Usia Lansia.</p>
+          <p>Koordinator: Dr Alfan Satria, MMRS. Meliputi pelayanan kesehatan Usia Dewasa dan Usia Lansia.</p>
         </div>
         <div class="card">
           <span class="badge badge-soft">Klaster 4 (Penyakit Menular)</span>
@@ -199,7 +203,7 @@
         <div class="card">
           <span class="badge badge-soft">Lintas Klaster (Pelayanan Penunjang)</span>
           <h3>Lintas Klaster (Pelayanan Penunjang)</h3>
-          <p>Koordinator: Drg. Annisa Fitriyana. Meliputi Promosi Kesehatan, Kesehatan Gigi &amp; Mulut, Gawat Darurat, Kefarmasian, Lab. Kesmas, Rawat Inap, Respon Krisis Kesehatan, dan Fisioterapi.</p>
+          <p>Koordinator: Drg Annisa Fitriyana. Meliputi Promosi Kesehatan, Kesehatan Gigi &amp; Mulut, Gawat Darurat, Kefarmasian, Lab. Kesmas, Rawat Inap, Respon Krisis Kesehatan, dan Fisioterapi.</p>
         </div>
       </div>
       <p class="meta-note" id="nakesUpdatedAt">
@@ -310,6 +314,22 @@
         return "lintas";
       };
 
+      const renderRoleItem = (rawItem) => {
+        const cleaned = rawItem
+          .replace(/^[•\-*]\s*/, "")
+          .replace(/\.$/, "")
+          .trim();
+        if (!cleaned) return "";
+
+        const colonIdx = cleaned.indexOf(":");
+        if (colonIdx > 0) {
+          const roleLabel = cleaned.slice(0, colonIdx).trim();
+          const namesText = cleaned.slice(colonIdx + 1).trim();
+          return `<div class="ilp-role-box"><strong>${roleLabel}</strong><span>${namesText}</span></div>`;
+        }
+        return `<div class="ilp-role-box"><span>${cleaned}</span></div>`;
+      };
+
       const formatCard = (card) => {
         if (card.dataset.ilpFormatted === "1") return;
         const heading = card.querySelector("h3");
@@ -322,7 +342,7 @@
 
         let coordText = "";
         let bodyText = rawText;
-        const coordMatch = rawText.match(/^Koordinator:\s*([^.]+)\.\s*(.*)$/i);
+        const coordMatch = rawText.match(/^Koordinator:\s*([^\n.]+)\.\s*([\s\S]*)$/i);
         if (coordMatch) {
           coordText = coordMatch[1].trim();
           bodyText = coordMatch[2].trim();
@@ -342,10 +362,8 @@
           ? `<div class="ilp-coord-box"><span>Koordinator</span><strong>${coordText}</strong></div>`
           : "";
 
-        const chipsHtml = entries.length
-          ? `<div class="ilp-staff-chips">${entries
-              .map((item) => `<span class="ilp-staff-chip">${item}</span>`)
-              .join("")}</div>`
+        const rolesHtml = entries.length
+          ? `<div class="ilp-role-list">${entries.map(renderRoleItem).join("")}</div>`
           : `<p>${cleanedBody}</p>`;
 
         card.innerHTML = `
@@ -353,8 +371,8 @@
           <h3 style="margin-bottom: 0;">${titleText}</h3>
           ${coordHtml}
           <div>
-            <span class="ilp-unit-title">Uraian Unit &amp; Tenaga Terkait</span>
-            ${chipsHtml}
+            <span class="ilp-unit-title">Rincian Peran &amp; Tenaga Terkait</span>
+            ${rolesHtml}
           </div>
         `;
       };
@@ -366,7 +384,7 @@
       runAll();
       const observer = new MutationObserver(runAll);
       observer.observe(grid, { childList: true, subtree: true });
-      setTimeout(() => observer.disconnect(), 5000);
+      setTimeout(() => observer.disconnect(), 10000);
     })();
   </script>
 </body>
