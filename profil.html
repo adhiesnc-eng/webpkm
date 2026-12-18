@@ -19,6 +19,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .ilp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 4px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #fcfefe 100%);
+    }
+
+    .ilp-card[data-klaster="klaster-1"] { border-top-color: #0f766e; }
+    .ilp-card[data-klaster="klaster-2"] { border-top-color: #0284c7; }
+    .ilp-card[data-klaster="klaster-3"] { border-top-color: #0d9488; }
+    .ilp-card[data-klaster="klaster-4"] { border-top-color: #d97706; }
+    .ilp-card[data-klaster="lintas"]    { border-top-color: #2563eb; }
+
+    .ilp-coord-box {
+      background: #f4f8f8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .ilp-coord-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .ilp-unit-title {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .ilp-staff-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ilp-staff-chip {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid #dbe5e8;
+      border-radius: 8px;
+      padding: 3px 9px;
+      line-height: 1.4;
+    }
+  </style>
 </head>
 <body>
 
@@ -177,7 +237,7 @@
         <p style="margin-bottom: 12px;">
           <strong>Alamat:</strong> Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kabupaten Kotabaru, Provinsi Kalimantan Selatan.<br>
           <strong>Telepon / HP / WA:</strong> <a href="tel:085822248212">0858-2224-8212</a>
-          <button type="button" class="btn-copy-chip" style="color: var(--primary-dark); background: var(--primary-light); border-color: #99f6e4; margin-left: 6px;" data-copy="0858-2224-8212">Salin</button><br>
+          <button type="button" class="btn-copy-chip no-print" style="color: var(--primary-dark); background: var(--primary-light); border-color: #99f6e4; margin-left: 6px;" data-copy="0858-2224-8212">Salin</button><br>
           <strong>Email:</strong> <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
         </p>
         <p style="margin-bottom: 14px; font-size: 0.9rem;">
@@ -187,7 +247,7 @@
           TikTok: <a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">@pkm.sampanahan</a> &bull;
           <a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">@ugdcepat.sampanahan</a>
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions no-print">
           <a href="https://maps.google.com/?q=Jl.+Alam+Unda+No.+01+Sampanahan+Hilir+Kotabaru+72166" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Peta Lokasi</a>
           <a href="https://wa.me/6285822248212" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Chat WhatsApp</a>
         </div>
@@ -236,5 +296,78 @@
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <script>
+    (function enhanceIlpCards() {
+      const grid = document.getElementById("nakesGrid");
+      if (!grid) return;
+
+      const getClusterKey = (title) => {
+        const t = title.toLowerCase();
+        if (t.includes("klaster 1")) return "klaster-1";
+        if (t.includes("klaster 2")) return "klaster-2";
+        if (t.includes("klaster 3")) return "klaster-3";
+        if (t.includes("klaster 4")) return "klaster-4";
+        return "lintas";
+      };
+
+      const formatCard = (card) => {
+        if (card.dataset.ilpFormatted === "1") return;
+        const heading = card.querySelector("h3");
+        const para = card.querySelector("p");
+        if (!heading || !para) return;
+
+        const titleText = heading.textContent.trim();
+        const rawText = para.textContent.trim();
+        const clusterKey = getClusterKey(titleText);
+
+        let coordText = "";
+        let bodyText = rawText;
+        const coordMatch = rawText.match(/^Koordinator:\s*([^.]+)\.\s*(.*)$/i);
+        if (coordMatch) {
+          coordText = coordMatch[1].trim();
+          bodyText = coordMatch[2].trim();
+        }
+
+        const cleanedBody = bodyText.replace(/^Meliputi\s+/i, "");
+        const entries = cleanedBody
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        card.classList.add("ilp-card");
+        card.dataset.klaster = clusterKey;
+        card.dataset.ilpFormatted = "1";
+
+        const coordHtml = coordText
+          ? `<div class="ilp-coord-box"><span>Koordinator</span><strong>${coordText}</strong></div>`
+          : "";
+
+        const chipsHtml = entries.length
+          ? `<div class="ilp-staff-chips">${entries
+              .map((item) => `<span class="ilp-staff-chip">${item}</span>`)
+              .join("")}</div>`
+          : `<p>${cleanedBody}</p>`;
+
+        card.innerHTML = `
+          <span class="badge badge-soft">${titleText}</span>
+          <h3 style="margin-bottom: 0;">${titleText}</h3>
+          ${coordHtml}
+          <div>
+            <span class="ilp-unit-title">Uraian Unit &amp; Tenaga Terkait</span>
+            ${chipsHtml}
+          </div>
+        `;
+      };
+
+      const runAll = () => {
+        grid.querySelectorAll(".card").forEach(formatCard);
+      };
+
+      runAll();
+      const observer = new MutationObserver(runAll);
+      observer.observe(grid, { childList: true, subtree: true });
+      setTimeout(() => observer.disconnect(), 5000);
+    })();
+  </script>
 </body>
 </html>
