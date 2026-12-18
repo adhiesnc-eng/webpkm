@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</title>
-  <meta name="description" content="Portal informasi layanan kesehatan, jadwal poli, UGD 24 jam, survei kepuasan masyarakat, dan pengaduan UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
+  <title>Edukasi &amp; Informasi — UPTD Puskesmas Sampanahan</title>
+  <meta name="description" content="Informasi edukasi kesehatan keluarga, ibu dan anak, pencegahan penyakit, dan kesiapsiagaan gawat darurat UPTD Puskesmas Sampanahan.">
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru">
-  <meta property="og:description" content="Informasi layanan poli, jadwal pelayanan, UGD & ambulans 24 jam, survei SKM, dan kanal pengaduan masyarakat.">
+  <meta property="og:title" content="Edukasi &amp; Informasi — UPTD Puskesmas Sampanahan">
+  <meta property="og:description" content="Edukasi kesehatan dan informasi layanan UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
   <meta property="og:image" content="img/logo-puskesmas.png">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
-
-  <!-- Pasang Google Fonts di sini, sebelum css/style.css -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,7 +23,7 @@
     <div class="container">
       <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
       <div class="top-bar-actions">
-        <a href="tel:081200000000">Telepon: 0858-2224-8212</a>
+        <a href="tel:085822248212">Telepon: 0858-2224-8212</a>
         <button type="button" class="btn-copy-chip" data-copy="0858-2224-8212">Salin</button>
       </div>
     </div>
@@ -41,12 +38,15 @@
           <span>Dinas Kesehatan Kabupaten Kotabaru</span>
         </div>
       </a>
+
       <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+
       <nav id="mainNav">
         <ul>
           <li><a href="index.html">Beranda</a></li>
           <li><a href="profil.html">Profil</a></li>
           <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
           <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
           <li><a href="skm.html">Survei SKM</a></li>
           <li><a href="pengaduan.html">Pengaduan</a></li>
@@ -57,105 +57,96 @@
 
   <div class="page-header">
     <div class="container">
-      <h1>Survei Kepuasan Masyarakat (SKM)</h1>
-      <p>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</p>
+      <div class="live-status open" data-live-status>
+        <span class="dot"></span> Memuat status layanan (WITA)...
+      </div>
+      <h1>Edukasi &amp; Informasi Kesehatan</h1>
+      <p>Panduan ringkas kesehatan keluarga, pemeriksaan rutin, dan tindakan awal gawat darurat bagi warga.</p>
     </div>
   </div>
 
   <main class="container">
-    <div class="grid-2">
-      <div class="card">
-        <h3>Kuesioner Kepuasan Layanan</h3>
-        <p style="margin-bottom: 14px;">Tidak perlu mencantumkan NIK atau nomor rekam medis.</p>
-
-        <div id="skmStatus" style="display:none;"></div>
-
-        <form id="skmForm">
-          <div class="form-group">
-            <label for="skmPoli">Unit Layanan yang Dikunjungi *</label>
-            <select id="skmPoli" required>
-              <option value="">-- Pilih Unit Layanan --</option>
-              <option value="Loket Pendaftaran">Loket Pendaftaran</option>
-              <option value="Poli Umum & Lansia">Poli Umum &amp; Lansia</option>
-              <option value="Poli KIA / KB / Imunisasi">Poli KIA / KB / Imunisasi</option>
-              <option value="Poli Gigi">Poli Gigi</option>
-              <option value="UGD & Persalinan">UGD &amp; Persalinan</option>
-              <option value="Laboratorium / Farmasi">Laboratorium / Farmasi</option>
-              <option value="Cek Kesehatan Gratis (CKG)">Cek Kesehatan Gratis (CKG)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="skmNilai">Tingkat Kepuasan Pelayanan *</label>
-            <div class="rating-grid" role="group" aria-label="Pilih Tingkat Kepuasan">
-              <button type="button" class="rating-card" data-value="Sangat Puas">
-                <span class="emoji">😄</span>
-                <span class="label">Sangat Puas</span>
-              </button>
-              <button type="button" class="rating-card" data-value="Puas">
-                <span class="emoji">🙂</span>
-                <span class="label">Puas</span>
-              </button>
-              <button type="button" class="rating-card" data-value="Cukup Puas">
-                <span class="emoji">😐</span>
-                <span class="label">Cukup Puas</span>
-              </button>
-              <button type="button" class="rating-card" data-value="Kurang Puas">
-                <span class="emoji">☹️</span>
-                <span class="label">Kurang Puas</span>
-              </button>
-            </div>
-            <select id="skmNilai" required style="margin-top: 10px;">
-              <option value="">-- Pilih Penilaian --</option>
-              <option value="Sangat Puas">Sangat Puas</option>
-              <option value="Puas">Puas</option>
-              <option value="Cukup Puas">Cukup Puas</option>
-              <option value="Kurang Puas">Kurang Puas</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="skmSaran">Saran / Masukan (Opsional)</label>
-            <textarea id="skmSaran" rows="4" maxlength="600" placeholder="Tuliskan masukan Anda untuk perbaikan pelayanan..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary">Kirim Penilaian</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h3>Informasi Evaluasi Mutu</h3>
-        <p style="margin-bottom: 14px;">Hasil Survei Kepuasan Masyarakat digunakan sebagai bahan evaluasi internal dan tindak lanjut perbaikan mutu pelayanan di UPTD Puskesmas Sampanahan.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Periode</th>
-                <th>Capaian IKM</th>
-                <th>Kategori</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Periode I - 2026</td>
-                <td><strong>88,40</strong></td>
-                <td>Baik</td>
-              </tr>
-              <tr>
-                <td>Periode II - 2025</td>
-                <td><strong>87,10</strong></td>
-                <td>Baik</td>
-              </tr>
-            </tbody>
-          </table>
+    <section class="section" style="margin-top: 0;">
+      <div class="section-header-row">
+        <h2 class="section-title" style="margin-bottom: 0;">Topik Edukasi Utama</h2>
+        <div class="hero-actions">
+          <a href="alur.html" class="btn btn-primary no-print">Lihat Alur Pelayanan</a>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
         </div>
       </div>
-    </div>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card">
+          <span class="badge badge-soft">KIA &amp; Gizi</span>
+          <h3>Kesehatan Ibu Hamil &amp; Balita</h3>
+          <p>Rutin memeriksakan kehamilan, memantau tumbuh kembang anak menggunakan Buku KIA, melengkapi imunisasi dasar, serta memenuhi gizi seimbang keluarga.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">Penyakit Menular &amp; Kronis</span>
+          <h3>Cek Kesehatan Berkala &amp; Kepatuhan Obat</h3>
+          <p>Manfaatkan layanan CKG, pantau tekanan darah dan gula darah secara berkala, serta konsumsi obat sesuai anjuran tenaga kesehatan hingga tuntas.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">Gawat Darurat</span>
+          <h3>Kapan Harus Segera ke UGD?</h3>
+          <p>Segera ke UGD atau hubungi <a href="tel:085822248212">0858-2224-8212</a> jika muncul sesak napas berat, nyeri dada hebat, kejang, penurunan kesadaran, perdarahan, atau tanda bahaya kehamilan/persalinan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h3>Ikuti Informasi &amp; Edukasi Terbaru</h3>
+        <p style="margin-bottom: 14px;">Pantau informasi kegiatan, edukasi kesehatan, serta layanan UGD UPTD Puskesmas Sampanahan melalui kanal resmi kami:</p>
+        <div class="hero-actions">
+          <a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+          <a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
+          <a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TikTok Puskesmas</a>
+          <a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TikTok UGD</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <div class="footer-bottom">&copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.</div>
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kab. Kotabaru.</p>
+          <p style="margin-top: 8px; font-size: 0.88rem;">
+            HP/WA: <a href="tel:085822248212">0858-2224-8212</a><br>
+            Email: <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Media Sosial &amp; Partisipasi</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">IG: @uptd.puskesmas_sampanahan</a></li>
+            <li><a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">FB: @puskesmas_sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">TikTok: @pkm.sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">TikTok UGD: @ugdcepat.sampanahan</a></li>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
     </div>
   </footer>
 
