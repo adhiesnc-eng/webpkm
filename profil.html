@@ -198,6 +198,25 @@
 
     <section class="section">
       <h2 class="section-title">Struktur Organisasi ILP &amp; Tenaga Kesehatan</h2>
+
+      <div class="filter-bar no-print" id="ilpFilterBar">
+        <div class="filter-chips" role="group" aria-label="Filter Klaster ILP">
+          <button type="button" class="chip-btn active" data-klaster-filter="all">Semua Klaster</button>
+          <button type="button" class="chip-btn" data-klaster-filter="klaster-1">Klaster 1</button>
+          <button type="button" class="chip-btn" data-klaster-filter="klaster-2">Klaster 2</button>
+          <button type="button" class="chip-btn" data-klaster-filter="klaster-3">Klaster 3</button>
+          <button type="button" class="chip-btn" data-klaster-filter="klaster-4">Klaster 4</button>
+          <button type="button" class="chip-btn" data-klaster-filter="lintas">Lintas Klaster</button>
+        </div>
+        <input
+          type="search"
+          id="ilpSearchInput"
+          class="search-input"
+          placeholder="Cari nama, gelar, atau peran..."
+          aria-label="Cari nama, gelar, atau peran pada struktur ILP"
+        >
+      </div>
+
       <div class="grid-3" id="nakesGrid">
         <div class="card">
           <span class="badge badge-soft">Klaster 1 (Manajemen)</span>
@@ -225,6 +244,9 @@
           <p>Koordinator: Drg Annisa Fitriyana. Meliputi Promosi Kesehatan: Siti Mahfiroh, S.K.M, Novita Irwanasari, SKM, Salmaa, SKM, Fitri Amalia, S.K.M; Kesehatan Gigi &amp; Mulut: Drg. Annisa Fitriyana, Nida Aulia, A.Md.Kes, Devi Melinda Ria Rosita, A.Md.Kes; Gawat Darurat &amp; Rawat Inap: Erna Maryana, S.Kep.,Ners, Jumratul Adawiah, A.Md.Keb; Kefarmasian: Apt. Muhammad Arif, S.Farm, Rakhil Zulfansyah, A.Md.Farm, Laila Sopia, A.Md.Farm; Lab. Kesmas: Mufidah Nur Amalia, S.Si, Muhammad Adhe Rizkyansyah, A. Md. AK; Respon Krisis Kesehatan: Muhammad Reza, A.Md.Kep; Fisioterapi: Penyesuaian petugas.</p>
         </div>
       </div>
+
+      <p class="meta-note" id="ilpFilterStatus" style="margin-top: 12px;"></p>
+
       <p class="meta-note" id="nakesUpdatedAt">
         Terakhir diperbarui: 19 Desember 2026. Informasi disusun berdasarkan Struktur Organisasi ILP UPTD Puskesmas Sampanahan Tahun 2026.
       </p>
@@ -320,9 +342,15 @@
 
   <script type="module" src="js/app.js"></script>
   <script>
-    (function enhanceIlpCards() {
+    (function enhanceIlpCardsAndFilter() {
       const grid = document.getElementById("nakesGrid");
+      const filterBar = document.getElementById("ilpFilterBar");
+      const searchInput = document.getElementById("ilpSearchInput");
+      const statusEl = document.getElementById("ilpFilterStatus");
       if (!grid) return;
+
+      let activeKlaster = "all";
+      let searchQuery = "";
 
       const getClusterKey = (title) => {
         const t = title.toLowerCase();
@@ -333,13 +361,35 @@
         return "lintas";
       };
 
-      const looksLikeDegree = (token) => {
+      const isDegreeOrContinuation = (token, prevEntry) => {
         const clean = token.replace(/^\(|\)$/g, "").trim();
         if (!clean) return false;
-        const degreeRegex = /^(s\.|a\.?md\.?|am\.?keb|amd\.?|s\.tr\.?|apt\.?|dr\.?|drg\.?|skm|s\.k\.m|amk|ners|ns|s\.a\.b|s\.si|s\.farm|mmrs)/i;
-        if (degreeRegex.test(clean)) return true;
-        const words = clean.split(/\s+/);
-        return words.length === 1 && clean.includes(".") && clean.length <= 12;
+
+        const prevHasDegree =
+          /\b(s\.|a\.?md|am\.?keb|amd|s\.tr|apt|dr\.?|drg\.?|skm|amk|ners|ns|m\.kes|mmrs)\b/i.test(
+            prevEntry
+          );
+        if (
+          prevHasDegree &&
+          /^(ners|ns|mmrs|skm|amk|m\.?kes|s\.?kep|a\.?md|s\.?si|s\.?tr|s\.?farm|s\.?a\.?b|apt\.?)/i.test(
+            clean
+          )
+        ) {
+          return true;
+        }
+
+        const hasDot = clean.includes(".");
+        const knownDegreePrefix =
+          /^(s\.|a\.?md|am\.?keb|amd|s\.tr|apt|dr\.?|drg\.?|skm|amk|ners|ns|m\.kes|mmrs)/i.test(
+            clean
+          );
+
+        if (knownDegreePrefix) return true;
+        if (hasDot && clean.length <= 18 && clean.split(/\s+/).length <= 3) {
+          return true;
+        }
+
+        return false;
       };
 
       const splitNamesPreservingDegrees = (namesStr) => {
@@ -350,7 +400,7 @@
 
         const merged = [];
         for (const part of rawParts) {
-          if (merged.length > 0 && looksLikeDegree(part)) {
+          if (merged.length > 0 && isDegreeOrContinuation(part, merged[merged.length - 1])) {
             merged[merged.length - 1] = `${merged[merged.length - 1]}, ${part}`;
           } else {
             merged.push(part);
@@ -433,11 +483,61 @@
             ${rolesHtml}
           </div>
         `;
+        card.dataset.searchText = card.textContent.toLowerCase().replace(/\s+/g, " ").trim();
+      };
+
+      const applyFilters = () => {
+        const cards = Array.from(grid.querySelectorAll(".card"));
+        const q = searchQuery.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const matchesCluster =
+            activeKlaster === "all" || card.dataset.klaster === activeKlaster;
+          const searchBlob =
+            card.dataset.searchText ||
+            card.textContent.toLowerCase().replace(/\s+/g, " ").trim();
+          const matchesQuery = !q || searchBlob.includes(q);
+
+          const show = matchesCluster && matchesQuery;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (statusEl) {
+          if (activeKlaster === "all" && !q) {
+            statusEl.textContent = `Menampilkan seluruh ${visibleCount} bagian struktur ILP.`;
+          } else {
+            statusEl.textContent = `Ditemukan ${visibleCount} bagian klaster yang sesuai${
+              q ? ` untuk "${searchQuery.trim()}"` : ""
+            }.`;
+          }
+        }
       };
 
       const runAll = () => {
         grid.querySelectorAll(".card").forEach(formatCard);
+        applyFilters();
       };
+
+      if (filterBar) {
+        filterBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-klaster-filter]");
+          if (!btn) return;
+          activeKlaster = btn.dataset.klasterFilter || "all";
+          filterBar.querySelectorAll("[data-klaster-filter]").forEach((el) => {
+            el.classList.toggle("active", el === btn);
+          });
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value || "";
+          applyFilters();
+        });
+      }
 
       runAll();
       const observer = new MutationObserver(runAll);
