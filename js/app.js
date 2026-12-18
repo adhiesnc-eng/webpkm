@@ -53,22 +53,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. Tombol Salin Kontak Darurat + Toast Notification
   initCopyButtons();
 
-  // 8. Tombol Back to Top & Animasi Scroll Reveal Ringan
+  // 8. Tombol Bagikan Halaman ke WhatsApp
+  initWhatsAppShare();
+
+  // 9. Banner Pengumuman Layanan
+  initAnnouncementBanner();
+
+  // 10. Tombol Back to Top & Animasi Scroll Reveal Ringan
   initBackToTop();
   initScrollReveal();
 
-  // 9. Muat data jadwal & nakes otomatis (dengan skeleton loading)
+  // 11. Muat data jadwal & nakes otomatis (dengan skeleton loading)
   loadJadwalPuskesmas();
   loadNakesPuskesmas();
 
-  // 10. Filter & Pencarian pada halaman Jadwal dan Edukasi
+  // 12. Filter & Pencarian pada halaman Jadwal dan Edukasi
   initJadwalFilter();
   initEdukasiFilter();
 
-  // 11. Pilihan Kartu Emoji SKM yang sinkron dengan select #skmNilai
+  // 13. Pilihan Kartu Emoji SKM yang sinkron dengan select #skmNilai
   initSkmRatingCards();
 
-  // 12. Handler Form SKM
+  // 14. Handler Form SKM
   const skmForm = document.getElementById("skmForm");
   if (skmForm) {
     skmForm.addEventListener("submit", async (e) => {
@@ -103,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 13. Handler Form Pengaduan
+  // 15. Handler Form Pengaduan
   const aduanForm = document.getElementById("aduanForm");
   if (aduanForm) {
     aduanForm.addEventListener("submit", async (e) => {
@@ -209,6 +215,43 @@ function initCopyButtons() {
         showToast(`Salin manual: ${value}`);
       }
     });
+  });
+}
+
+function initWhatsAppShare() {
+  document.querySelectorAll("[data-share-wa]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = window.location.href;
+      const judul = document.title || "UPTD Puskesmas Sampanahan";
+      const pesan = `${judul}\nInformasi layanan, jadwal poli, UGD 24 jam, SKM & pengaduan:\n${url}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: judul,
+            text: "Informasi layanan, jadwal poli, UGD 24 jam, SKM & pengaduan UPTD Puskesmas Sampanahan",
+            url
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast("Membuka WhatsApp untuk membagikan tautan...");
+    });
+  });
+}
+
+function initAnnouncementBanner() {
+  const banner = document.getElementById("infoBanner");
+  const closeBtn = document.getElementById("closeBannerBtn");
+  if (!banner || !closeBtn) return;
+
+  closeBtn.addEventListener("click", () => {
+    banner.style.display = "none";
   });
 }
 
