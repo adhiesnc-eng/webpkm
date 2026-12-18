@@ -12,14 +12,13 @@
   <meta property="og:image" content="img/logo-puskesmas.png">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
-
-  <!-- Pasang Google Fonts di sini, sebelum css/style.css -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
 </head>
+<body>
+
   <div class="top-bar">
     <div class="container">
       <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
@@ -66,13 +65,14 @@
         <div class="hero-actions">
           <a href="layanan.html" class="btn btn-white">Lihat Jadwal &amp; Layanan</a>
           <a href="skm.html" class="btn btn-outline-white">Isi Survei SKM</a>
+          <button type="button" class="btn btn-wa" data-share-wa>Bagikan ke WhatsApp</button>
         </div>
       </div>
 
       <div class="hero-card">
         <h3>Jam Operasional Pelayanan</h3>
         <ul id="heroJamList">
-          <li><span>Senin – Kamis</span><strong>08.00 – 14.00 WITA</strong></li>
+          <li><span>Senin – Kamis</span><strong>08.00 – 12.00 WITA</strong></li>
           <li><span>Jumat</span><strong>08.00 – 11.30 WITA</strong></li>
           <li><span>UGD &amp; Persalinan</span><strong>24 Jam Setiap Hari</strong></li>
         </ul>
@@ -81,6 +81,20 @@
   </section>
 
   <main class="container">
+    <div class="notice-banner" id="infoBanner" role="region" aria-label="Informasi Layanan">
+      <div class="notice-banner-content">
+        <span class="notice-tag">Info Layanan</span>
+        <div>
+          <strong>Pelayanan Poli Reguler &amp; UGD 24 Jam Tetap Berjalan</strong>
+          <p>
+            Siapkan KTP/KK serta kartu BPJS/JKN saat berkunjung. Untuk kondisi darurat di luar jam poli, segera ke UGD atau hubungi kontak darurat.
+            <a href="layanan.html">Cek Jadwal Lengkap &rarr;</a>
+          </p>
+        </div>
+      </div>
+      <button type="button" class="notice-close" id="closeBannerBtn" aria-label="Tutup pengumuman">&times;</button>
+    </div>
+
     <section class="section" style="margin-top: 0;">
       <h2 class="section-title">Akses Cepat Masyarakat</h2>
       <div class="grid-3">
@@ -125,41 +139,75 @@
       </div>
     </section>
 
+    <section class="section" id="panduanPersiapan">
+      <div class="section-header-row">
+        <h2 class="section-title" style="margin-bottom: 0;">Panduan Persiapan Berobat &amp; Rujukan Ambulans</h2>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <span class="badge badge-soft">Rawat Jalan &amp; Poli</span>
+          <h3>Checklist Persiapan Berobat</h3>
+          <ul class="guide-checklist">
+            <li><strong>Identitas Diri:</strong> Siapkan KTP atau Kartu Keluarga (KK) asli/salinan yang sesuai data kependudukan.</li>
+            <li><strong>Kepesertaan JKN/BPJS:</strong> Bawa kartu BPJS/JKN atau buka aplikasi Mobile JKN yang aktif (bila menggunakan jaminan).</li>
+            <li><strong>Riwayat &amp; Obat Rutin:</strong> Catat nama obat yang sedang dikonsumsi, riwayat alergi obat, atau hasil pemeriksaan sebelumnya.</li>
+            <li><strong>Keperluan Khusus (Bila Ada):</strong> Bawa Buku KIA untuk pemeriksaan ibu hamil/balita atau surat kontrol/rujukan bila ada.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">UGD 24 Jam &amp; Ambulans</span>
+          <h3>Alur &amp; Persiapan Rujukan Darurat</h3>
+          <ul class="guide-checklist">
+            <li><strong>Kapan ke UGD / Ambulans:</strong> Sesak napas berat, nyeri dada hebat, penurunan kesadaran, perdarahan/cedera berat, kejang, atau tanda bahaya persalinan.</li>
+            <li><strong>Informasi Saat Menghubungi Petugas:</strong> Sebutkan lokasi/desa di Kecamatan Sampanahan, kondisi utama pasien, serta nomor HP keluarga yang bisa dihubungi.</li>
+            <li><strong>Pendamping &amp; Barang Penting:</strong> Siapkan 1–2 anggota keluarga pendamping, KTP/KK &amp; kartu JKN pasien, serta pakaian ganti seperlunya.</li>
+            <li><strong>Ikuti Arahan Petugas:</strong> Tunggu di titik jemput yang jelas dan hindari kerumunan berlebih di sekitar pasien saat evakuasi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <h2 class="section-title">Tanya Jawab Umum (FAQ)</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Kapan jam pelayanan poli dan kapan UGD buka?</summary>
+          <summary>Jam berapa pelayanan poli buka dan kapan UGD melayani?</summary>
           <div class="faq-body">
-            Pelayanan rawat jalan poli dibuka pada jam operasional reguler (Senin–Kamis 08.00–12.00 WITA, Jumat 08.00–11.30 WITA; jam poli umumnya 08.00–12.00 WITA). Sementara itu, <strong>UGD &amp; Persalinan</strong> serta dukungan rujukan ambulans siaga <strong>24 jam setiap hari</strong>.
+            Poli rawat jalan melayani pada jam kerja (Senin–Kamis 08.00–12.00 WITA, Jumat 08.00–11.30 WITA; pelayanan poli umumnya mulai pukul 08.00 WITA). Untuk <strong>UGD &amp; Persalinan</strong> serta koordinasi rujukan ambulans, layanan buka <strong>24 jam setiap hari</strong>.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Apa saja yang perlu disiapkan saat berobat dengan BPJS/JKN?</summary>
+          <summary>Dokumen apa saja yang perlu dibawa saat berobat?</summary>
           <div class="faq-body">
-            Silakan membawa KTP/KK, kartu BPJS/JKN atau aplikasi Mobile JKN yang aktif, serta berkas pendukung bila ada (seperti buku KIA untuk ibu hamil/balita atau daftar obat rutin yang sedang dikonsumsi).
+            Bawa identitas diri (KTP/KK) serta kartu BPJS/JKN atau akun Mobile JKN yang aktif. Bila ada, sertakan juga buku KIA untuk pemeriksaan ibu dan anak atau catatan obat rutin yang sedang dikonsumsi.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Bagaimana cara mengikuti Cek Kesehatan Gratis (CKG), imunisasi, atau KB?</summary>
+          <summary>Bagaimana prosedur layanan CKG, imunisasi, dan KB?</summary>
           <div class="faq-body">
-            Warga dapat datang sesuai jadwal pelayanan di UPTD Puskesmas Sampanahan atau berkoordinasi dengan jadwal pelayanan poli maupun kegiatan lapangan di wilayah Kecamatan Sampanahan.
+            Masyarakat dapat datang langsung sesuai jadwal pelayanan di UPTD Puskesmas Sampanahan atau mengikuti jadwal kegiatan pelayanan di wilayah Kecamatan Sampanahan.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Apakah pengisian SKM dan pengaduan wajib mencantumkan data pribadi sensitif?</summary>
+          <summary>Apakah saya harus mencantumkan NIK atau data pribadi di SKM dan pengaduan?</summary>
           <div class="faq-body">
-            Tidak. Pada formulir <a href="skm.html">Survei SKM</a> maupun <a href="pengaduan.html">Kanal Pengaduan</a>, nama pelapor boleh dikosongkan/anonim dan <strong>tidak perlu mencantumkan NIK, nomor rekam medis, atau data sensitif</strong>.
+            Tidak perlu. Pengisian <a href="skm.html">Survei SKM</a> dan <a href="pengaduan.html">Kanal Pengaduan</a> boleh menggunakan nama samaran atau anonim, serta <strong>tidak meminta NIK, nomor rekam medis, maupun data pribadi sensitif</strong>.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Apa yang harus dilakukan jika terjadi kondisi gawat darurat di luar jam poli?</summary>
+          <summary>Bagaimana alurnya jika ada pasien darurat di luar jam poli?</summary>
           <div class="faq-body">
-            Segera bawa pasien ke <strong>UGD UPTD Puskesmas Sampanahan</strong> atau hubungi kontak darurat/layanan rujukan ambulans yang tertera pada bagian atas halaman.
+            Segera arahkan pasien ke <strong>UGD UPTD Puskesmas Sampanahan</strong> atau hubungi nomor layanan darurat/ambulans yang tercantum di bagian atas halaman.
           </div>
         </details>
       </div>
@@ -172,7 +220,10 @@
           Kecamatan Sampanahan, Kabupaten Kotabaru, Provinsi Kalimantan Selatan.<br>
           Layanan darurat &amp; ambulans siaga 24 jam melalui kontak resmi Puskesmas.
         </p>
-        <a href="https://maps.google.com/?q=Puskesmas+Sampanahan+Kotabaru" target="_blank" rel="noopener" class="btn btn-primary">Buka Peta Lokasi</a>
+        <div class="hero-actions">
+          <a href="https://maps.google.com/?q=Puskesmas+Sampanahan+Kotabaru" target="_blank" rel="noopener" class="btn btn-primary">Buka Peta Lokasi</a>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
+        </div>
       </div>
     </section>
   </main>
