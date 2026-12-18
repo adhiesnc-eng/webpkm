@@ -1,7 +1,5 @@
 import { simpanKeFirebaseDanSheets } from "./storage.js";
 
-let jadwalCache = [];
-
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Daftarkan Service Worker PWA & auto-reload saat versi baru aktif
   if ("serviceWorker" in navigator) {
@@ -18,69 +16,140 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Menu mobile & tautan aktif
+  // 2. Toggle menu mobile
   const toggleBtn = document.getElementById("navToggle");
   const navMenu = document.getElementById("mainNav");
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener("click", () => navMenu.classList.toggle("open"));
+    toggleBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
   }
 
+  // 3. Tandai link navigasi aktif
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("#mainNav a").forEach((link) => {
-    if (link.getAttribute("href") === currentPage) link.classList.add("active");
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
   });
 
-  // 3. Tombol Cetak / PDF
+  // 4. Tombol Cetak / Simpan PDF
   const printBtn = document.getElementById("btnPrint");
   if (printBtn) {
     printBtn.addEventListener("click", () => window.print());
   }
 
-  // 4. Status Buka/Tutup Real-Time WITA
-  renderStatusLayananWita();
+  // 5. Indikator Status Buka / Tutup Real-Time (WITA / UTC+8)
+  updateLiveStatusWita();
 
-  // 5. Tombol Salin Kontak Darurat & Toast
+  // 6. Tombol Salin Kontak Darurat + Toast Notification
   initCopyButtons();
 
-  // 6. Tombol Back to Top & Scroll Reveal
+  // 7. Tombol Back to Top & Animasi Scroll Reveal Ringan
   initBackToTop();
   initScrollReveal();
 
-  // 7. Muat Data JSON
+  // 8. Muat data jadwal & nakes otomatis
   loadJadwalPuskesmas();
   loadNakesPuskesmas();
 
-  // 8. Filter Edukasi
-  initFilterEdukasi();
+  // 9. Filter & Pencarian pada halaman Jadwal dan Edukasi
+  initJadwalFilter();
+  initEdukasiFilter();
 
-  // 9. Kartu Kepuasan SKM + Form Submit
-  initSkmForm();
+  // 10. Pilihan Kartu Emoji SKM yang sinkron dengan select #skmNilai
+  initSkmRatingCards();
 
-  // 10. Form Pengaduan Submit
-  initPengaduanForm();
+  // 11. Handler Form SKM
+  const skmForm = document.getElementById("skmForm");
+  if (skmForm) {
+    skmForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = skmForm.querySelector('button[type="submit"]');
+      const poli = document.getElementById("skmPoli").value;
+      const nilai = document.getElementById("skmNilai").value;
+      const saranEl = document.getElementById("skmSaran");
+      const saran = saranEl ? (saranEl.value.trim().slice(0, 600) || "-") : "-";
+
+      if (!nilai) {
+        showToast("Pilih tingkat kepuasan terlebih dahulu.");
+        return;
+      }
+
+      setButtonLoading(submitBtn, true, "Mengirim...");
+
+      const hasil = await simpanKeFirebaseDanSheets("skm", { poli, nilai, saran });
+
+      const statusBox = document.getElementById("skmStatus");
+      statusBox.className = "alert alert-success";
+      statusBox.style.display = "block";
+      statusBox.innerHTML = `
+        <strong>Terima kasih atas penilaian Anda!</strong><br>
+        Unit Layanan: <b>${escapeHtml(poli)}</b> | Penilaian: <b>${escapeHtml(nilai)}</b><br>
+        Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
+      `;
+
+      skmForm.reset();
+      document.querySelectorAll(".rating-card").forEach((c) => c.classList.remove("selected"));
+      setButtonLoading(submitBtn, false, "Kirim Penilaian");
+    });
+  }
+
+  // 12. Handler Form Pengaduan
+  const aduanForm = document.getElementById("aduanForm");
+  if (aduanForm) {
+    aduanForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = aduanForm.querySelector('button[type="submit"]');
+      const nama = (document.getElementById("aduanNama").value.trim().slice(0, 80)) || "Anonim";
+      const kategori = document.getElementById("aduanKategori").value;
+      const isi = document.getElementById("aduanIsi").value.trim().slice(0, 1200);
+
+      setButtonLoading(submitBtn, true, "Mengirim...");
+
+      const hasil = await simpanKeFirebaseDanSheets("pengaduan", { nama, kategori, isi });
+
+      const statusBox = document.getElementById("aduanStatus");
+      statusBox.className = "alert alert-success";
+      statusBox.style.display = "block";
+      statusBox.innerHTML = `
+        <strong>Laporan / saran Anda telah dikirim.</strong><br>
+        Kategori: <b>${escapeHtml(kategori)}</b><br>
+        Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
+      `;
+
+      aduanForm.reset();
+      setButtonLoading(submitBtn, false, "Kirim Pengaduan / Saran");
+    });
+  }
 });
 
-function renderStatusLayananWita() {
-  const els = document.querySelectorAll(".js-status-wita");
-  if (!els.length) return;
+function updateLiveStatusWita() {
+  const statusEls = document.querySelectorAll("[data-live-status]");
+  if (statusEls.length === 0) return;
 
-  const witaStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" });
-  const nowWita = new Date(witaStr);
-  const day = nowWita.getDay(); // 0=Min, 1=Sen ... 6=Sab
-  const mins = nowWita.getHours() * 60 + nowWita.getMinutes();
+  const now = new Date();
+  const witaStr = now.toLocaleString("en-US", { timeZone: "Asia/Makassar" });
+  const wita = new Date(witaStr);
+  const day = wita.getDay(); // 0=Min, 1=Sen, ..., 5=Jum, 6=Sab
+  const mins = wita.getHours() * 60 + wita.getMinutes();
 
   let poliBuka = false;
-  if (day >= 1 && day <= 4) poliBuka = mins >= 480 && mins <= 840; // 08.00 - 14.00
-  else if (day === 5) poliBuka = mins >= 480 && mins <= 690; // 08.00 - 11.30
-  else if (day === 6) poliBuka = mins >= 480 && mins <= 780; // 08.00 - 13.00
+  if (day >= 1 && day <= 4) {
+    poliBuka = mins >= 8 * 60 && mins < 14 * 60;
+  } else if (day === 5) {
+    poliBuka = mins >= 8 * 60 && mins < 11 * 60 + 30;
+  } else if (day === 6) {
+    poliBuka = mins >= 8 * 60 && mins < 13 * 60;
+  }
 
-  els.forEach((el) => {
+  statusEls.forEach((el) => {
     if (poliBuka) {
-      el.className = "status-pill status-open js-status-wita";
-      el.textContent = "Poli Buka Sekarang (WITA)";
+      el.className = "live-status open";
+      el.innerHTML = `<span class="dot"></span> Poli Buka Sekarang &bull; UGD Siaga 24 Jam (WITA)`;
     } else {
-      el.className = "status-pill status-ugd js-status-wita";
-      el.textContent = "Poli Tutup — UGD & Persalinan Siaga 24 Jam";
+      el.className = "live-status ugd-only";
+      el.innerHTML = `<span class="dot"></span> Di Luar Jam Poli &bull; UGD &amp; Persalinan Siaga 24 Jam`;
     }
   });
 }
@@ -88,22 +157,22 @@ function renderStatusLayananWita() {
 function initCopyButtons() {
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const val = btn.getAttribute("data-copy");
+      const value = btn.getAttribute("data-copy");
       try {
-        await navigator.clipboard.writeText(val);
-        showToast(`Nomor tersalin: ${val}`);
+        await navigator.clipboard.writeText(value);
+        showToast(`Nomor tersalin: ${value}`);
       } catch (_) {
-        showToast(`Kontak: ${val}`);
+        showToast(`Salin manual: ${value}`);
       }
     });
   });
 }
 
 function showToast(msg) {
-  let toast = document.getElementById("appToast");
+  let toast = document.getElementById("siteToast");
   if (!toast) {
     toast = document.createElement("div");
-    toast.id = "appToast";
+    toast.id = "siteToast";
     toast.className = "toast";
     document.body.appendChild(toast);
   }
@@ -115,6 +184,7 @@ function showToast(msg) {
 
 function initBackToTop() {
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "back-to-top no-print";
   btn.setAttribute("aria-label", "Kembali ke atas");
   btn.innerHTML = "&#8593;";
@@ -123,125 +193,101 @@ function initBackToTop() {
   window.addEventListener("scroll", () => {
     btn.classList.toggle("show", window.scrollY > 320);
   });
-  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 function initScrollReveal() {
-  const targets = document.querySelectorAll(".card, .table-wrap, .section");
-  targets.forEach((el) => el.classList.add("reveal"));
+  const cards = document.querySelectorAll("main .card");
+  if (cards.length === 0 || !("IntersectionObserver" in window)) return;
 
-  if (!("IntersectionObserver" in window)) {
-    targets.forEach((el) => el.classList.add("visible"));
-    return;
-  }
-
-  const io = new IntersectionObserver(
+  cards.forEach((c) => c.classList.add("reveal"));
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          io.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.08 }
   );
-  targets.forEach((el) => io.observe(el));
+
+  cards.forEach((c) => observer.observe(c));
 }
 
-function initFilterEdukasi() {
-  const chips = document.querySelectorAll("[data-edu-filter]");
-  const cards = document.querySelectorAll("[data-edu-cat]");
-  if (!chips.length || !cards.length) return;
+function initSkmRatingCards() {
+  const selectEl = document.getElementById("skmNilai");
+  const cards = document.querySelectorAll(".rating-card");
+  if (!selectEl || cards.length === 0) return;
 
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      const filter = chip.getAttribute("data-edu-filter");
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const val = card.getAttribute("data-value");
+      selectEl.value = val;
+      cards.forEach((c) => c.classList.remove("selected"));
+      card.classList.add("selected");
+    });
+  });
+
+  selectEl.addEventListener("change", () => {
+    cards.forEach((c) => {
+      c.classList.toggle("selected", c.getAttribute("data-value") === selectEl.value);
+    });
+  });
+}
+
+function initJadwalFilter() {
+  const searchInput = document.getElementById("searchJadwal");
+  const filterBtns = document.querySelectorAll("[data-jadwal-filter]");
+  const tableBody = document.getElementById("jadwalTableBody");
+  if (!tableBody || (!searchInput && filterBtns.length === 0)) return;
+
+  let activeFilter = "all";
+
+  const apply = () => {
+    const q = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    tableBody.querySelectorAll("tr").forEach((tr) => {
+      const text = tr.textContent.toLowerCase();
+      const is24 = text.includes("24 jam");
+      const matchFilter =
+        activeFilter === "all" ||
+        (activeFilter === "24jam" && is24) ||
+        (activeFilter === "poli" && !is24);
+      const matchQuery = !q || text.includes(q);
+      tr.style.display = matchFilter && matchQuery ? "" : "none";
+    });
+  };
+
+  if (searchInput) searchInput.addEventListener("input", apply);
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.getAttribute("data-jadwal-filter");
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      apply();
+    });
+  });
+}
+
+function initEdukasiFilter() {
+  const filterBtns = document.querySelectorAll("[data-edukasi-filter]");
+  const cards = document.querySelectorAll("#edukasiGrid [data-topic]");
+  if (filterBtns.length === 0 || cards.length === 0) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const topic = btn.getAttribute("data-edukasi-filter");
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
       cards.forEach((card) => {
-        const match = filter === "all" || card.getAttribute("data-edu-cat") === filter;
+        const match = topic === "all" || card.getAttribute("data-topic") === topic;
         card.style.display = match ? "" : "none";
       });
     });
-  });
-}
-
-function initSkmForm() {
-  const skmForm = document.getElementById("skmForm");
-  if (!skmForm) return;
-
-  const nilaiSelect = document.getElementById("skmNilai");
-  const ratingCards = document.querySelectorAll(".rating-card");
-
-  ratingCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const val = card.getAttribute("data-nilai");
-      ratingCards.forEach((c) => c.classList.remove("selected"));
-      card.classList.add("selected");
-      if (nilaiSelect) nilaiSelect.value = val;
-    });
-  });
-
-  if (nilaiSelect) {
-    nilaiSelect.addEventListener("change", () => {
-      ratingCards.forEach((c) => {
-        c.classList.toggle("selected", c.getAttribute("data-nilai") === nilaiSelect.value);
-      });
-    });
-  }
-
-  skmForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const submitBtn = skmForm.querySelector('button[type="submit"]');
-    const poli = document.getElementById("skmPoli").value;
-    const nilai = nilaiSelect.value;
-    const saranEl = document.getElementById("skmSaran");
-    const saran = saranEl ? (saranEl.value.trim().slice(0, 600) || "-") : "-";
-
-    setButtonLoading(submitBtn, true, "Mengirim...");
-    const hasil = await simpanKeFirebaseDanSheets("skm", { poli, nilai, saran });
-
-    const statusBox = document.getElementById("skmStatus");
-    statusBox.className = "alert alert-success";
-    statusBox.style.display = "block";
-    statusBox.innerHTML = `
-      <strong>Terima kasih atas penilaian Anda!</strong><br>
-      Unit Layanan: <b>${escapeHtml(poli)}</b> | Penilaian: <b>${escapeHtml(nilai)}</b><br>
-      Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
-    `;
-
-    skmForm.reset();
-    ratingCards.forEach((c) => c.classList.remove("selected"));
-    setButtonLoading(submitBtn, false, "Kirim Penilaian");
-  });
-}
-
-function initPengaduanForm() {
-  const aduanForm = document.getElementById("aduanForm");
-  if (!aduanForm) return;
-
-  aduanForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const submitBtn = aduanForm.querySelector('button[type="submit"]');
-    const nama = document.getElementById("aduanNama").value.trim().slice(0, 80) || "Anonim";
-    const kategori = document.getElementById("aduanKategori").value;
-    const isi = document.getElementById("aduanIsi").value.trim().slice(0, 1200);
-
-    setButtonLoading(submitBtn, true, "Mengirim...");
-    const hasil = await simpanKeFirebaseDanSheets("pengaduan", { nama, kategori, isi });
-
-    const statusBox = document.getElementById("aduanStatus");
-    statusBox.className = "alert alert-success";
-    statusBox.style.display = "block";
-    statusBox.innerHTML = `
-      <strong>Laporan / saran Anda telah dikirim.</strong><br>
-      Kategori: <b>${escapeHtml(kategori)}</b><br>
-      Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
-    `;
-
-    aduanForm.reset();
-    setButtonLoading(submitBtn, false, "Kirim Pengaduan / Saran");
   });
 }
 
@@ -262,6 +308,7 @@ async function loadJadwalPuskesmas() {
   const heroList = document.getElementById("heroJamList");
   const tableBody = document.getElementById("jadwalTableBody");
   const updatedEl = document.getElementById("jadwalUpdatedAt");
+
   if (!heroList && !tableBody) return;
 
   try {
@@ -276,66 +323,26 @@ async function loadJadwalPuskesmas() {
     }
 
     if (tableBody && Array.isArray(data.jadwal_layanan)) {
-      jadwalCache = data.jadwal_layanan;
-      renderJadwalRows(tableBody, jadwalCache);
-      initFilterJadwal(tableBody);
+      tableBody.innerHTML = data.jadwal_layanan
+        .map(
+          (row) => `
+          <tr>
+            <td><strong>${escapeHtml(row.unit)}</strong></td>
+            <td>${escapeHtml(row.hari)}</td>
+            <td>${escapeHtml(row.jam)}</td>
+            <td>${escapeHtml(row.keterangan)}</td>
+          </tr>
+        `
+        )
+        .join("");
     }
 
     if (updatedEl && data.terakhir_diperbarui) {
       updatedEl.textContent = `Terakhir diperbarui: ${data.terakhir_diperbarui} (${data.zona_waktu || "WITA"})`;
     }
   } catch (_) {
-    // Tetap gunakan isi bawaan HTML bila offline/file://
+    // Jika dibuka tanpa web server lokal (file://), isi bawaan HTML tetap tampil
   }
-}
-
-function renderJadwalRows(tbody, list) {
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">Tidak ada unit yang cocok dengan pencarian.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = list
-    .map(
-      (row) => `
-      <tr>
-        <td><strong>${escapeHtml(row.unit)}</strong></td>
-        <td>${escapeHtml(row.hari)}</td>
-        <td>${escapeHtml(row.jam)}</td>
-        <td>${escapeHtml(row.keterangan)}</td>
-      </tr>
-    `
-    )
-    .join("");
-}
-
-function initFilterJadwal(tbody) {
-  const searchEl = document.getElementById("searchJadwal");
-  const chips = document.querySelectorAll("[data-jadwal-filter]");
-  let activeFilter = "all";
-
-  const applyFilter = () => {
-    const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
-    const filtered = jadwalCache.filter((row) => {
-      const catMatch = activeFilter === "all" || (row.kategori || "poli") === activeFilter;
-      const textMatch =
-        !q ||
-        row.unit.toLowerCase().includes(q) ||
-        row.keterangan.toLowerCase().includes(q) ||
-        row.hari.toLowerCase().includes(q);
-      return catMatch && textMatch;
-    });
-    renderJadwalRows(tbody, filtered);
-  };
-
-  if (searchEl) searchEl.addEventListener("input", applyFilter);
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      activeFilter = chip.getAttribute("data-jadwal-filter");
-      applyFilter();
-    });
-  });
 }
 
 async function loadNakesPuskesmas() {
@@ -344,6 +351,7 @@ async function loadNakesPuskesmas() {
   const kapusCatatanEl = document.getElementById("kapusCatatan");
   const nakesGridEl = document.getElementById("nakesGrid");
   const nakesUpdatedEl = document.getElementById("nakesUpdatedAt");
+
   if (!kapusNamaEl && !nakesGridEl) return;
 
   try {
@@ -352,11 +360,17 @@ async function loadNakesPuskesmas() {
     const data = await res.json();
 
     if (data.kepala_puskesmas) {
-      if (kapusNamaEl && data.kepala_puskesmas.nama) kapusNamaEl.textContent = data.kepala_puskesmas.nama;
-      if (kapusJabatanEl) {
-        kapusJabatanEl.textContent = `${data.kepala_puskesmas.jabatan || "Kepala UPTD Puskesmas Sampanahan"} — ${data.kepala_puskesmas.instansi || "Dinas Kesehatan Kabupaten Kotabaru"}`;
+      if (kapusNamaEl && data.kepala_puskesmas.nama) {
+        kapusNamaEl.textContent = data.kepala_puskesmas.nama;
       }
-      if (kapusCatatanEl && data.kepala_puskesmas.catatan) kapusCatatanEl.textContent = data.kepala_puskesmas.catatan;
+      if (kapusJabatanEl) {
+        const jbt = data.kepala_puskesmas.jabatan || "Kepala UPTD Puskesmas Sampanahan";
+        const inst = data.kepala_puskesmas.instansi || "Dinas Kesehatan Kabupaten Kotabaru";
+        kapusJabatanEl.textContent = `${jbt} — ${inst}`;
+      }
+      if (kapusCatatanEl && data.kepala_puskesmas.catatan) {
+        kapusCatatanEl.textContent = data.kepala_puskesmas.catatan;
+      }
     }
 
     if (nakesGridEl && Array.isArray(data.kelompok_nakes)) {
@@ -377,7 +391,7 @@ async function loadNakesPuskesmas() {
       nakesUpdatedEl.textContent = `Terakhir diperbarui: ${data.terakhir_diperbarui}. Informasi disusun berdasarkan kelompok profesi/unit pelayanan.`;
     }
   } catch (_) {
-    // Fallback bawaan HTML
+    // Jika dibuka tanpa web server lokal (file://), isi bawaan HTML tetap tampil
   }
 }
 
