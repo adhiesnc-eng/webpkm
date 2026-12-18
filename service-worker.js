@@ -1,4 +1,4 @@
-const CACHE_NAME = "pkm-sampanahan-v2.0.0";
+const CACHE_NAME = "pkm-sampanahan-v1.0.2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -15,7 +15,7 @@ const STATIC_ASSETS = [
   "./js/storage.js",
   "./data/jadwal.json",
   "./data/nakes.json",
-  "./img/1000332805.svg"
+  "./img/logo-puskesmas.png"
 ];
 
 self.addEventListener("install", (event) => {
