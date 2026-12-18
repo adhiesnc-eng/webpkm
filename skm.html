@@ -13,8 +13,11 @@
 
   <div class="top-bar">
     <div class="container">
-      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
-      <a href="tel:081200000000">Telepon Darurat: 0812-0000-0000</a>
+      <span>UGD &amp; Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:081200000000">Telepon: 0812-0000-0000</a>
+        <button type="button" class="btn-copy-chip" data-copy="0812-0000-0000">Salin Nomor</button>
+      </div>
     </div>
   </div>
 
@@ -73,8 +76,22 @@
 
           <div class="form-group">
             <label for="skmNilai">Tingkat Kepuasan Pelayanan *</label>
+            <div class="rating-grid">
+              <button type="button" class="rating-card" data-nilai="Sangat Puas">
+                <span class="emoji">&#128515;</span><span>Sangat Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-nilai="Puas">
+                <span class="emoji">&#128578;</span><span>Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-nilai="Cukup Puas">
+                <span class="emoji">&#128528;</span><span>Cukup Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-nilai="Kurang Puas">
+                <span class="emoji">&#128543;</span><span>Kurang Puas</span>
+              </button>
+            </div>
             <select id="skmNilai" required>
-              <option value="">-- Pilih Penilaian --</option>
+              <option value="">-- Atau pilih di sini --</option>
               <option value="Sangat Puas">Sangat Puas</option>
               <option value="Puas">Puas</option>
               <option value="Cukup Puas">Cukup Puas</option>
