@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alur Pelayanan — UPTD Puskesmas Sampanahan</title>
+  <meta name="description" content="Alur pelayanan pasien di UPTD Puskesmas Sampanahan, Dinas Kesehatan Kabupaten Kotabaru, mulai dari pendaftaran, verifikasi, ruang pelayanan, laboratorium, hingga farmasi, rawat inap, rujuk, atau pulang.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alur Pelayanan — UPTD Puskesmas Sampanahan">
+  <meta property="og:description" content="Alur pelayanan pasien di UPTD Puskesmas Sampanahan, Dinas Kesehatan Kabupaten Kotabaru.">
+  <meta property="og:image" content="img/logo-puskesmas.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:081200000000">Telepon: 0812-0000-0000</a>
+        <button type="button" class="btn-copy-chip" data-copy="0812-0000-0000">Salin</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sampanahan">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
+          <span>Dinas Kesehatan Kabupaten Kotabaru</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="live-status open" data-live-status>
+        <span class="dot"></span> Memuat status layanan (WITA)...
+      </div>
+      <h1>Alur Pelayanan Puskesmas Sampanahan</h1>
+      <p>Pemerintah Kabupaten Kotabaru &bull; Dinas Kesehatan &bull; Puskesmas Sampanahan</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section" id="alurPelayanan" style="margin-top: 0;">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 4px;">Bagan Alur Pelayanan Pasien</h2>
+          <p class="meta-note" style="margin-top: 0;">Panduan langkah demi langkah dari kedatangan pasien hingga tindak lanjut atau kepulangan.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="flowchart-card" style="margin-top: 18px;">
+        <!-- Tahap Awal -->
+        <div class="flow-center">
+          <div class="flow-node flow-oval">Pasien Datang</div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-node flow-box">Ambil Antrian</div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-node flow-box">Loket Pendaftaran</div>
+        </div>
+
+        <div class="flow-arrow flow-center">&darr;</div>
+
+        <!-- Percabangan Verifikasi -->
+        <div class="flow-branch-2">
+          <div class="flow-panel">
+            <strong>Verifikasi Berkas</strong>
+            <ul>
+              <li>Menunjukkan kartu rawat jalan</li>
+              <li>BPJS / Umum</li>
+            </ul>
+          </div>
+          <div class="flow-panel">
+            <strong>Verifikasi Persyaratan</strong>
+            <ul>
+              <li>KK / KTP</li>
+              <li>BPJS / Umum</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow flow-center">&darr;</div>
+        <div class="flow-center">
+          <div class="flow-node flow-box flow-wide">Ruang Pelayanan</div>
+        </div>
+        <div class="flow-arrow flow-center">&darr;</div>
+
+        <!-- Ruang Poli / Layanan -->
+        <div class="flow-rooms">
+          <span class="flow-pill">Kesehatan Gigi &amp; Mulut</span>
+          <span class="flow-pill">PKPR</span>
+          <span class="flow-pill">Pemeriksaan Umum</span>
+          <span class="flow-pill">KIA / KB</span>
+          <span class="flow-pill">MTBS</span>
+          <span class="flow-pill">Gizi</span>
+          <span class="flow-pill">TB</span>
+        </div>
+
+        <!-- Laboratorium -->
+        <div class="flow-center" style="margin-top: 18px;">
+          <div class="flow-arrow">&darr;&uarr;</div>
+          <div class="flow-node flow-oval flow-lab">Laboratorium</div>
+        </div>
+
+        <!-- Tindak Lanjut & Kepulangan -->
+        <div class="flow-outcome-grid" style="margin-top: 18px;">
+          <div class="flow-stack">
+            <div class="flow-node flow-box">Farmasi</div>
+            <div class="flow-arrow">&darr;</div>
+            <div class="flow-node flow-box">Administrasi</div>
+            <div class="flow-arrow">&darr;</div>
+            <div class="flow-node flow-end">Pasien Pulang</div>
+          </div>
+
+          <div class="flow-side-actions">
+            <div class="flow-node flow-box">Rawat Inap</div>
+            <div class="flow-node flow-box">Rujuk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Ringkasan Tahapan untuk Pengunjung</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-soft">Tahap 1</span>
+          <h3>Antrean, Loket &amp; Verifikasi</h3>
+          <p>Pasien datang, mengambil antrean, menuju loket pendaftaran, lalu menjalani verifikasi berkas (kartu rawat jalan BPJS/Umum) dan persyaratan (KK/KTP BPJS/Umum).</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">Tahap 2</span>
+          <h3>Ruang Pelayanan &amp; Laboratorium</h3>
+          <p>Pemeriksaan dilakukan di ruang sesuai kebutuhan (Kesehatan Gigi &amp; Mulut, PKPR, Pemeriksaan Umum, KIA/KB, MTBS, Gizi, TB) dengan dukungan pemeriksaan Laboratorium bila diperlukan.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">Tahap 3</span>
+          <h3>Farmasi, Administrasi &amp; Tindak Lanjut</h3>
+          <p>Setelah pemeriksaan, alur berlanjut ke Farmasi, Administrasi, dan Pasien Pulang, atau diarahkan ke Rawat Inap maupun Rujuk sesuai indikasi medis.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Dinas Kesehatan Kabupaten Kotabaru. Melayani masyarakat di wilayah Kecamatan Sampanahan dan sekitarnya.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Partisipasi Publik</h4>
+          <ul>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
