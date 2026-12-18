@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alur Pelayanan — UPTD Puskesmas Sampanahan</title>
-  <meta name="description" content="Alur pelayanan pasien di UPTD Puskesmas Sampanahan, Dinas Kesehatan Kabupaten Kotabaru, mulai dari pendaftaran, verifikasi, ruang pelayanan, laboratorium, hingga farmasi, rawat inap, rujuk, atau pulang.">
+  <meta name="description" content="Alur pelayanan pasien di UPTD Puskesmas Sampanahan, Dinas Kesehatan Kabupaten Kotabaru, mulai dari kedatangan, antrian, loket pendaftaran, verifikasi, ruang pelayanan, laboratorium, hingga farmasi, administrasi, rawat inap, rujuk, atau pulang.">
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Alur Pelayanan — UPTD Puskesmas Sampanahan">
@@ -61,16 +61,16 @@
         <span class="dot"></span> Memuat status layanan (WITA)...
       </div>
       <h1>Alur Pelayanan Puskesmas Sampanahan</h1>
-      <p>Pemerintah Kabupaten Kotabaru &bull; Dinas Kesehatan &bull; Puskesmas Sampanahan</p>
+      <p>Pemerintah Kabupaten Kotabaru &bull; Dinas Kesehatan &bull; Puskesmas Sampanahan[span_1](start_span)[span_1](end_span)</p>
     </div>
   </div>
 
   <main class="container">
-    <section class="section" id="alurPelayanan" style="margin-top: 0;">
+    <section class="section" style="margin-top: 0;">
       <div class="section-header-row">
         <div>
-          <h2 class="section-title" style="margin-bottom: 4px;">Bagan Alur Pelayanan Pasien</h2>
-          <p class="meta-note" style="margin-top: 0;">Panduan langkah demi langkah dari kedatangan pasien hingga tindak lanjut atau kepulangan.</p>
+          <h2 class="section-title" style="margin-bottom: 4px;">Ringkasan Alur Pelayanan Pasien</h2>
+          <p class="meta-note" style="margin-top: 0;">Disusun agar mudah dipahami warga sejak datang hingga tindak lanjut atau kepulangan.</p>
         </div>
         <div class="hero-actions">
           <button type="button" class="btn btn-outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -78,97 +78,97 @@
         </div>
       </div>
 
-      <div class="flowchart-card" style="margin-top: 18px;">
-        <!-- Tahap Awal -->
-        <div class="flow-center">
-          <div class="flow-node flow-oval">Pasien Datang</div>
-          <div class="flow-arrow">&darr;</div>
-          <div class="flow-node flow-box">Ambil Antrian</div>
-          <div class="flow-arrow">&darr;</div>
-          <div class="flow-node flow-box">Loket Pendaftaran</div>
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="card step-card">
+          <span class="step-num">01</span>
+          <h3>Pasien Datang &rarr; Ambil Antrian</h3>
+          <p>Pasien datang ke Puskesmas, mengambil nomor antrian, lalu menuju <strong>Loket Pendaftaran</strong>[span_2](start_span)[span_2](end_span).</p>
         </div>
 
-        <div class="flow-arrow flow-center">&darr;</div>
-
-        <!-- Percabangan Verifikasi -->
-        <div class="flow-branch-2">
-          <div class="flow-panel">
-            <strong>Verifikasi Berkas</strong>
-            <ul>
-              <li>Menunjukkan kartu rawat jalan</li>
-              <li>BPJS / Umum</li>
-            </ul>
-          </div>
-          <div class="flow-panel">
-            <strong>Verifikasi Persyaratan</strong>
-            <ul>
-              <li>KK / KTP</li>
-              <li>BPJS / Umum</li>
-            </ul>
-          </div>
+        <div class="card step-card">
+          <span class="step-num">02</span>
+          <h3>Verifikasi Berkas &amp; Persyaratan</h3>
+          <p><strong>Verifikasi Berkas:</strong> menunjukkan kartu rawat jalan (BPJS / Umum)[span_3](start_span)[span_3](end_span).<br><strong>Verifikasi Persyaratan:</strong> KK / KTP (BPJS / Umum)[span_4](start_span)[span_4](end_span).</p>
         </div>
 
-        <div class="flow-arrow flow-center">&darr;</div>
-        <div class="flow-center">
-          <div class="flow-node flow-box flow-wide">Ruang Pelayanan</div>
-        </div>
-        <div class="flow-arrow flow-center">&darr;</div>
-
-        <!-- Ruang Poli / Layanan -->
-        <div class="flow-rooms">
-          <span class="flow-pill">Kesehatan Gigi &amp; Mulut</span>
-          <span class="flow-pill">PKPR</span>
-          <span class="flow-pill">Pemeriksaan Umum</span>
-          <span class="flow-pill">KIA / KB</span>
-          <span class="flow-pill">MTBS</span>
-          <span class="flow-pill">Gizi</span>
-          <span class="flow-pill">TB</span>
-        </div>
-
-        <!-- Laboratorium -->
-        <div class="flow-center" style="margin-top: 18px;">
-          <div class="flow-arrow">&darr;&uarr;</div>
-          <div class="flow-node flow-oval flow-lab">Laboratorium</div>
-        </div>
-
-        <!-- Tindak Lanjut & Kepulangan -->
-        <div class="flow-outcome-grid" style="margin-top: 18px;">
-          <div class="flow-stack">
-            <div class="flow-node flow-box">Farmasi</div>
-            <div class="flow-arrow">&darr;</div>
-            <div class="flow-node flow-box">Administrasi</div>
-            <div class="flow-arrow">&darr;</div>
-            <div class="flow-node flow-end">Pasien Pulang</div>
-          </div>
-
-          <div class="flow-side-actions">
-            <div class="flow-node flow-box">Rawat Inap</div>
-            <div class="flow-node flow-box">Rujuk</div>
-          </div>
+        <div class="card step-card">
+          <span class="step-num">03</span>
+          <h3>Ruang Pelayanan &amp; Tindak Lanjut</h3>
+          <p>Pemeriksaan di ruang layanan &amp; <strong>Laboratorium</strong> (bila perlu), lalu ke <strong>Farmasi &rarr; Administrasi &rarr; Pasien Pulang</strong>, atau <strong>Rawat Inap / Rujuk</strong>[span_5](start_span)[span_5](end_span).</p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">Ringkasan Tahapan untuk Pengunjung</h2>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge badge-soft">Tahap 1</span>
-          <h3>Antrean, Loket &amp; Verifikasi</h3>
-          <p>Pasien datang, mengambil antrean, menuju loket pendaftaran, lalu menjalani verifikasi berkas (kartu rawat jalan BPJS/Umum) dan persyaratan (KK/KTP BPJS/Umum).</p>
-        </div>
-
-        <div class="card">
-          <span class="badge badge-soft">Tahap 2</span>
-          <h3>Ruang Pelayanan &amp; Laboratorium</h3>
-          <p>Pemeriksaan dilakukan di ruang sesuai kebutuhan (Kesehatan Gigi &amp; Mulut, PKPR, Pemeriksaan Umum, KIA/KB, MTBS, Gizi, TB) dengan dukungan pemeriksaan Laboratorium bila diperlukan.</p>
-        </div>
-
-        <div class="card">
-          <span class="badge badge-soft">Tahap 3</span>
-          <h3>Farmasi, Administrasi &amp; Tindak Lanjut</h3>
-          <p>Setelah pemeriksaan, alur berlanjut ke Farmasi, Administrasi, dan Pasien Pulang, atau diarahkan ke Rawat Inap maupun Rujuk sesuai indikasi medis.</p>
-        </div>
+      <h2 class="section-title">Tabel Rincian Tahapan &amp; Jalur Pelayanan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 72px;">Urutan</th>
+              <th>Tahapan / Titik Layanan</th>
+              <th>Ketentuan &amp; Pilihan Unit</th>
+              <th>Jalur Berikutnya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>Pasien Datang &rarr; Ambil Antrian</strong>[span_6](start_span)[span_6](end_span)</td>
+              <td>Kedatangan pasien dan pengambilan nomor antrian[span_7](start_span)[span_7](end_span)</td>
+              <td>Loket Pendaftaran[span_8](start_span)[span_8](end_span)</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>Loket Pendaftaran</strong>[span_9](start_span)[span_9](end_span)</td>
+              <td>Pendaftaran awal pasien rawat jalan</td>
+              <td>Verifikasi Berkas &amp; Verifikasi Persyaratan[span_10](start_span)[span_10](end_span)</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>Verifikasi Berkas &amp; Persyaratan</strong>[span_11](start_span)[span_11](end_span)</td>
+              <td>
+                &bull; <b>Verifikasi Berkas:</b> menunjukkan kartu rawat jalan (BPJS / Umum)[span_12](start_span)[span_12](end_span)<br>
+                &bull; <b>Verifikasi Persyaratan:</b> KK / KTP (BPJS / Umum)[span_13](start_span)[span_13](end_span)
+              </td>
+              <td>Ruang Pelayanan[span_14](start_span)[span_14](end_span)</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>Ruang Pelayanan</strong>[span_15](start_span)[span_15](end_span)</td>
+              <td>
+                <div class="unit-tag-group">
+                  <span class="unit-tag">Kesehatan Gigi &amp; Mulut</span>
+                  <span class="unit-tag">PKPR</span>
+                  <span class="unit-tag">Pemeriksaan Umum</span>
+                  <span class="unit-tag">KIA / KB</span>
+                  <span class="unit-tag">MTBS</span>
+                  <span class="unit-tag">Gizi</span>
+                  <span class="unit-tag">TB</span>
+                </div>[span_16](start_span)[span_16](end_span)
+              </td>
+              <td>Laboratorium (bila perlu), Farmasi, Rawat Inap, atau Rujuk[span_17](start_span)[span_17](end_span)</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Laboratorium</strong>[span_18](start_span)[span_18](end_span)</td>
+              <td>Pemeriksaan penunjang laboratorium (dua arah dari/ke ruang pemeriksaan)[span_19](start_span)[span_19](end_span)</td>
+              <td>Kembali ke Ruang Pelayanan, Rawat Inap, atau Rujuk[span_20](start_span)[span_20](end_span)</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>Farmasi &rarr; Administrasi &rarr; Pasien Pulang</strong>[span_21](start_span)[span_21](end_span)</td>
+              <td>Pengambilan obat di Farmasi, penyelesaian Administrasi, lalu Pasien Pulang[span_22](start_span)[span_22](end_span)</td>
+              <td>Selesai / kontrol sesuai jadwal</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>Rawat Inap / Rujuk</strong>[span_23](start_span)[span_23](end_span)</td>
+              <td>Tindak lanjut khusus sesuai indikasi medis pasien</td>
+              <td>Perawatan lanjutan / fasilitas rujukan</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
