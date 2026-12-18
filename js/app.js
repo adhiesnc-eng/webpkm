@@ -1,6 +1,11 @@
 import { simpanKeFirebaseDanSheets } from "./storage.js";
 
+const CUSTOM_LOGO_PNG = "img/logo-puskesmas.png";
+
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Terapkan logo PNG secara otomatis ke seluruh halaman yang memuat app.js
+  applyCustomLogo(CUSTOM_LOGO_PNG);
+
   // 1. Daftarkan Service Worker PWA & auto-reload saat versi baru aktif
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -123,6 +128,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+function applyCustomLogo(logoUrl) {
+  if (!logoUrl) return;
+
+  document.querySelectorAll(".brand img").forEach((img) => {
+    img.src = logoUrl;
+  });
+
+  const iconLink = document.querySelector('link[rel="icon"]');
+  if (iconLink) {
+    iconLink.href = logoUrl;
+    iconLink.type = "image/png";
+  }
+
+  const ogImage = document.querySelector('meta[property="og:image"]');
+  if (ogImage) {
+    ogImage.setAttribute("content", logoUrl);
+  }
+}
 
 function updateLiveStatusWita() {
   const statusEls = document.querySelectorAll("[data-live-status]");
