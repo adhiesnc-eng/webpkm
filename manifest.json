@@ -9,9 +9,9 @@
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "img/1000332805.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "img/logo-puskesmas.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
