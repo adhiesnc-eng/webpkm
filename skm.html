@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edukasi &amp; Informasi — UPTD Puskesmas Sampanahan</title>
-  <meta name="description" content="Informasi edukasi kesehatan keluarga, ibu dan anak, pencegahan penyakit, dan kesiapsiagaan gawat darurat UPTD Puskesmas Sampanahan.">
+  <title>Survei Kepuasan Masyarakat (SKM) — UPTD Puskesmas Sampanahan</title>
+  <meta name="description" content="Sampaikan penilaian kepuasan pelayanan di UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Edukasi &amp; Informasi — UPTD Puskesmas Sampanahan">
-  <meta property="og:description" content="Edukasi kesehatan dan informasi layanan UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
+  <meta property="og:title" content="Survei Kepuasan Masyarakat (SKM) — UPTD Puskesmas Sampanahan">
+  <meta property="og:description" content="Survei Kepuasan Masyarakat UPTD Puskesmas Sampanahan, Dinas Kesehatan Kabupaten Kotabaru.">
   <meta property="og:image" content="img/logo-puskesmas.png">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
@@ -60,52 +60,69 @@
       <div class="live-status open" data-live-status>
         <span class="dot"></span> Memuat status layanan (WITA)...
       </div>
-      <h1>Edukasi &amp; Informasi Kesehatan</h1>
-      <p>Panduan ringkas kesehatan keluarga, pemeriksaan rutin, dan tindakan awal gawat darurat bagi warga.</p>
+      <h1>Survei Kepuasan Masyarakat (SKM)</h1>
+      <p>Penilaian Anda membantu kami meningkatkan kualitas pelayanan di UPTD Puskesmas Sampanahan.</p>
     </div>
   </div>
 
   <main class="container">
     <section class="section" style="margin-top: 0;">
-      <div class="section-header-row">
-        <h2 class="section-title" style="margin-bottom: 0;">Topik Edukasi Utama</h2>
-        <div class="hero-actions">
-          <a href="alur.html" class="btn btn-primary no-print">Lihat Alur Pelayanan</a>
-          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 16px;">
-        <div class="card">
-          <span class="badge badge-soft">KIA &amp; Gizi</span>
-          <h3>Kesehatan Ibu Hamil &amp; Balita</h3>
-          <p>Rutin memeriksakan kehamilan, memantau tumbuh kembang anak menggunakan Buku KIA, melengkapi imunisasi dasar, serta memenuhi gizi seimbang keluarga.</p>
+      <div class="card" style="max-width: 720px; margin: 0 auto;">
+        <div class="alert alert-info">
+          Survei ini bersifat anonim dan <strong>tidak meminta NIK, nomor rekam medis, atau data pribadi sensitif</strong>. Baca <a href="privasi.html">Kebijakan Privasi</a> untuk rincian pengelolaan data.
         </div>
 
-        <div class="card">
-          <span class="badge badge-soft">Penyakit Menular &amp; Kronis</span>
-          <h3>Cek Kesehatan Berkala &amp; Kepatuhan Obat</h3>
-          <p>Manfaatkan layanan CKG, pantau tekanan darah dan gula darah secara berkala, serta konsumsi obat sesuai anjuran tenaga kesehatan hingga tuntas.</p>
-        </div>
+        <div id="skmStatus"></div>
 
-        <div class="card">
-          <span class="badge badge-soft">Gawat Darurat</span>
-          <h3>Kapan Harus Segera ke UGD?</h3>
-          <p>Segera ke UGD atau hubungi <a href="tel:085822248212">0858-2224-8212</a> jika muncul sesak napas berat, nyeri dada hebat, kejang, penurunan kesadaran, perdarahan, atau tanda bahaya kehamilan/persalinan.</p>
-        </div>
-      </div>
-    </section>
+        <form id="skmForm">
+          <div class="form-group">
+            <label>1. Tingkat Kepuasan Pelayanan</label>
+            <div class="rating-cards">
+              <button type="button" class="rating-card" data-rating="4">
+                <span class="rating-emoji">&#128516;</span>
+                <span>Sangat Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-rating="3">
+                <span class="rating-emoji">&#128578;</span>
+                <span>Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-rating="2">
+                <span class="rating-emoji">&#128528;</span>
+                <span>Kurang Puas</span>
+              </button>
+              <button type="button" class="rating-card" data-rating="1">
+                <span class="rating-emoji">&#128533;</span>
+                <span>Tidak Puas</span>
+              </button>
+            </div>
+            <input type="hidden" id="skmRating" name="rating">
+          </div>
 
-    <section class="section">
-      <div class="card">
-        <h3>Ikuti Informasi &amp; Edukasi Terbaru</h3>
-        <p style="margin-bottom: 14px;">Pantau informasi kegiatan, edukasi kesehatan, serta layanan UGD UPTD Puskesmas Sampanahan melalui kanal resmi kami:</p>
-        <div class="hero-actions">
-          <a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-          <a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
-          <a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TikTok Puskesmas</a>
-          <a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TikTok UGD</a>
-        </div>
+          <div class="form-group">
+            <label for="skmLayanan">2. Unit / Jenis Layanan yang Diakses</label>
+            <select id="skmLayanan" name="layanan" required>
+              <option value="">-- Pilih Layanan --</option>
+              <option value="Loket Pendaftaran">Loket Pendaftaran</option>
+              <option value="Pemeriksaan Umum">Pemeriksaan Umum</option>
+              <option value="Kesehatan Gigi & Mulut">Kesehatan Gigi &amp; Mulut</option>
+              <option value="KIA / KB">KIA / KB</option>
+              <option value="MTBS / Gizi / TB / PKPR">MTBS / Gizi / TB / PKPR</option>
+              <option value="Laboratorium & Farmasi">Laboratorium &amp; Farmasi</option>
+              <option value="UGD & Ambulans 24 Jam">UGD &amp; Ambulans 24 Jam</option>
+              <option value="Rawat Inap">Rawat Inap</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skmKomentar">3. Saran atau Catatan Tambahan (Opsional)</label>
+            <textarea id="skmKomentar" name="komentar" rows="4" placeholder="Tuliskan masukan Anda secara singkat dan jelas..."></textarea>
+          </div>
+
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-primary">Kirim Survei SKM</button>
+            <a href="alur.html" class="btn btn-outline">Lihat Alur Pelayanan</a>
+          </div>
+        </form>
       </div>
     </section>
   </main>
