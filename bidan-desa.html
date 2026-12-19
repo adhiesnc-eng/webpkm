@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Bidan Desa — UPTD Puskesmas Sampanahan</title>
+  <meta name="description" content="Aplikasi web pencatatan dan pemantauan kegiatan bidan desa di wilayah kerja UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bidan-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bidan-stat-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .bidan-stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary, #0f766e);
+      line-height: 1.2;
+    }
+
+    .bidan-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .bidan-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .bidan-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bidan-field input,
+    .bidan-field select,
+    .bidan-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .bidan-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .status-pill.rujuk {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-pill.pantau {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-pill.selesai {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    @media print {
+      .no-print,
+      .top-bar,
+      header,
+      footer,
+      .nav-toggle {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:085822248212">Telepon: 0858-2224-8212</a>
+        <button type="button" class="btn-copy-chip" data-copy="0858-2224-8212">Salin</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sampanahan">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
+          <span>Dinas Kesehatan Kabupaten Kotabaru</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Catatan &amp; Pemantauan Bidan Desa</h1>
+      <p>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</p>
+      <div class="live-status open" data-live-status style="margin-top: 10px; margin-bottom: 0;">
+        <span class="dot"></span> Memuat status layanan (WITA)...
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section" style="margin-top: 0;">
+      <div class="section-header">
+        <h2 class="section-title">Ringkasan Kegiatan Wilayah Desa</h2>
+        <div class="hero-actions no-print">
+          <button type="button" id="btnPrintBidan" class="btn btn-outline">Cetak / Simpan PDF</button>
+          <a href="tel:085822248212" class="btn btn-wa">Koordinasi 0858-2224-8212</a>
+        </div>
+      </div>
+
+      <div class="bidan-stats" id="bidanStats">
+        <div class="bidan-stat-card">
+          <div class="bidan-stat-num" id="statTotal">0</div>
+          <div class="bidan-stat-label">Total Catatan Kegiatan</div>
+        </div>
+        <div class="bidan-stat-card">
+          <div class="bidan-stat-num" id="statSasaran">0</div>
+          <div class="bidan-stat-label">Total Sasaran Terlayani</div>
+        </div>
+        <div class="bidan-stat-card">
+          <div class="bidan-stat-num" id="statPantau">0</div>
+          <div class="bidan-stat-label">Perlu Kunjungan Ulang</div>
+        </div>
+        <div class="bidan-stat-card">
+          <div class="bidan-stat-num" id="statRujuk">0</div>
+          <div class="bidan-stat-label">Perlu Rujukan / Koordinasi</div>
+        </div>
+      </div>
+
+      <div class="filter-bar no-print" id="desaFilterBar">
+        <div class="filter-chips" role="group" aria-label="Filter Wilayah Desa">
+          <button type="button" class="chip-btn active" data-desa="all">Semua Desa</button>
+          <button type="button" class="chip-btn" data-desa="Sampanahan Hilir">Sampanahan Hilir</button>
+          <button type="button" class="chip-btn" data-desa="Sampanahan">Sampanahan</button>
+          <button type="button" class="chip-btn" data-desa="Sukamaju">Sukamaju</button>
+          <button type="button" class="chip-btn" data-desa="Banjarsari">Banjarsari</button>
+        </div>
+        <input type="search" id="searchBidan" class="search-input" placeholder="Cari kegiatan, nama bidan, atau catatan...">
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="card">
+        <h3>Tambah Catatan Kegiatan Bidan Desa</h3>
+        <p class="meta-note" style="margin-bottom: 12px;">
+          Hindari menuliskan nomor NIK, nomor BPJS/RM lengkap, atau identitas sensitif pasien pada catatan terbuka.
+        </p>
+        <form id="formBidanDesa">
+          <div class="bidan-form-grid">
+            <div class="bidan-field">
+              <label for="inputTanggal">Tanggal Kegiatan</label>
+              <input type="date" id="inputTanggal" required>
+            </div>
+            <div class="bidan-field">
+              <label for="inputDesa">Desa Wilayah</label>
+              <select id="inputDesa" required>
+                <option value="Sampanahan Hilir">Sampanahan Hilir</option>
+                <option value="Sampanahan">Sampanahan</option>
+                <option value="Sukamaju">Sukamaju</option>
+                <option value="Banjarsari">Banjarsari</option>
+              </select>
+            </div>
+            <div class="bidan-field">
+              <label for="inputBidan">Nama Bidan Desa</label>
+              <input type="text" id="inputBidan" placeholder="Contoh: Bidan Desa Wilayah" required>
+            </div>
+            <div class="bidan-field">
+              <label for="inputJenis">Jenis Kegiatan</label>
+              <select id="inputJenis">
+                <option value="Posyandu Balita & KIA">Posyandu Balita &amp; KIA</option>
+                <option value="ANC / Kunjungan Rumah">ANC / Kunjungan Rumah</option>
+                <option value="Imunisasi & Pemantauan">Imunisasi &amp; Pemantauan</option>
+                <option value="Edukasi & Skrining">Edukasi &amp; Skrining</option>
+              </select>
+            </div>
+            <div class="bidan-field">
+              <label for="inputSasaran">Jumlah Sasaran</label>
+              <input type="number" id="inputSasaran" min="0" value="1" required>
+            </div>
+            <div class="bidan-field">
+              <label for="inputStatus">Status Tindak Lanjut</label>
+              <select id="inputStatus">
+                <option value="Selesai Terpantau">Selesai Terpantau</option>
+                <option value="Perlu Kunjungan Ulang">Perlu Kunjungan Ulang</option>
+                <option value="Perlu Rujukan">Perlu Rujukan</option>
+              </select>
+            </div>
+          </div>
+          <div class="bidan-field" style="margin-top: 12px;">
+            <label for="inputCatatan">Ringkasan Kegiatan &amp; Catatan Tindak Lanjut</label>
+            <textarea id="inputCatatan" rows="2" placeholder="Contoh: Penimbangan balita dan pemeriksaan kehamilan rutin; jadwal kontrol ulang minggu depan."></textarea>
+          </div>
+          <div class="bidan-actions-row">
+            <button type="submit" class="btn btn-primary">Simpan Catatan</button>
+            <button type="button" id="btnResetContoh" class="btn btn-outline">Muat Data Contoh Awal</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Daftar Catatan Kegiatan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Desa</th>
+              <th>Bidan / Kegiatan</th>
+              <th>Sasaran</th>
+              <th>Status</th>
+              <th>Catatan</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bidanTableBody"></tbody>
+        </table>
+      </div>
+      <p class="meta-note" id="bidanCountNote" style="margin-top: 10px;"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kab. Kotabaru.</p>
+          <p style="margin-top: 8px; font-style: italic; font-weight: 600;">
+            &ldquo;Pian Sigar, Berkah Bagi Kami&rdquo;
+          </p>
+          <p style="margin-top: 8px; font-size: 0.88rem;">
+            HP/WA: <a href="tel:085822248212">0858-2224-8212</a><br>
+            Email: <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="galeri.html">Galeri Kegiatan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Media Sosial &amp; Partisipasi</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">IG: @uptd.puskesmas_sampanahan</a></li>
+            <li><a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">FB: @puskesmas_sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">TikTok: @pkm.sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">TikTok UGD: @ugdcepat.sampanahan</a></li>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    (function initBidanDesaApp() {
+      const STORAGE_KEY = "pkmsampanahan_bidan_desa_v1";
+      const DEFAULT_ITEMS = [
+        {
+          id: "1",
+          tanggal: "2026-12-19",
+          desa: "Sampanahan Hilir",
+          bidan: "Siti Maimunah, A.Md. Keb",
+          jenis: "Posyandu Balita & KIA",
+          sasaran: 24,
+          status: "Selesai Terpantau",
+          catatan: "Pelayanan Posyandu rutin balita dan ibu hamil di Desa Sampanahan Hilir."
+        },
+        {
+          id: "2",
+          tanggal: "2026-12-19",
+          desa: "Sampanahan",
+          bidan: "Nurisniyanti, Am.Keb",
+          jenis: "ANC / Kunjungan Rumah",
+          sasaran: 8,
+          status: "Perlu Kunjungan Ulang",
+          catatan: "Pemantauan kehamilan dan jadwal kunjungan lanjutan di Desa Sampanahan."
+        },
+        {
+          id: "3",
+          tanggal: "2026-12-19",
+          desa: "Sukamaju",
+          bidan: "Suyanti, A.Md.Keb",
+          jenis: "Imunisasi & Pemantauan",
+          sasaran: 15,
+          status: "Selesai Terpantau",
+          catatan: "Imunisasi dan pemantauan tumbuh kembang anak di Desa Sukamaju."
+        },
+        {
+          id: "4",
+          tanggal: "2026-12-19",
+          desa: "Banjarsari",
+          bidan: "Ari Kurnia Sari, Amd.Keb",
+          jenis: "Edukasi & Skrining",
+          sasaran: 12,
+          status: "Perlu Rujukan",
+          catatan: "Skrining dan edukasi kesehatan wilayah Banjarsari; kasus perlu pemeriksaan lanjutan diarahkan ke Puskesmas."
+        }
+      ];
+
+      const tbody = document.getElementById("bidanTableBody");
+      const form = document.getElementById("formBidanDesa");
+      const desaBar = document.getElementById("desaFilterBar");
+      const searchInput = document.getElementById("searchBidan");
+      const btnResetContoh = document.getElementById("btnResetContoh");
+      const btnPrint = document.getElementById("btnPrintBidan");
+      const countNote = document.getElementById("bidanCountNote");
+
+      const statTotal = document.getElementById("statTotal");
+      const statSasaran = document.getElementById("statSasaran");
+      const statPantau = document.getElementById("statPantau");
+      const statRujuk = document.getElementById("statRujuk");
+
+      const tanggalInput = document.getElementById("inputTanggal");
+      if (tanggalInput && !tanggalInput.value) {
+        tanggalInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      let activeDesa = "all";
+      let query = "";
+
+      const loadItems = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_ITEMS.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : DEFAULT_ITEMS.slice();
+        } catch (_) {
+          return DEFAULT_ITEMS.slice();
+        }
+      };
+
+      const saveItems = (items) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (_) {}
+      };
+
+      let items = loadItems();
+
+      const escapeHtml = (v = "") =>
+        String(v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const statusClass = (status) => {
+        if (status === "Perlu Rujukan") return "status-pill rujuk";
+        if (status === "Perlu Kunjungan Ulang") return "status-pill pantau";
+        return "status-pill selesai";
+      };
+
+      const render = () => {
+        const q = query.trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const desaOk = activeDesa === "all" || item.desa === activeDesa;
+          const textOk =
+            !q ||
+            `${item.desa} ${item.bidan} ${item.jenis} ${item.status} ${item.catatan}`
+              .toLowerCase()
+              .includes(q);
+          return desaOk && textOk;
+        });
+
+        const totalSasaran = filtered.reduce((acc, cur) => acc + (Number(cur.sasaran) || 0), 0);
+        const totalPantau = filtered.filter((i) => i.status === "Perlu Kunjungan Ulang").length;
+        const totalRujuk = filtered.filter((i) => i.status === "Perlu Rujukan").length;
+
+        if (statTotal) statTotal.textContent = String(filtered.length);
+        if (statSasaran) statSasaran.textContent = String(totalSasaran);
+        if (statPantau) statPantau.textContent = String(totalPantau);
+        if (statRujuk) statRujuk.textContent = String(totalRujuk);
+
+        if (!tbody) return;
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7">Belum ada catatan yang sesuai dengan filter saat ini.</td></tr>`;
+        } else {
+          tbody.innerHTML = filtered
+            .map(
+              (item) => `
+              <tr>
+                <td>${escapeHtml(item.tanggal || "-")}</td>
+                <td><strong>${escapeHtml(item.desa || "-")}</strong></td>
+                <td>
+                  <div><strong>${escapeHtml(item.bidan || "-")}</strong></div>
+                  <div style="font-size:0.84rem;color:var(--text-muted);">${escapeHtml(item.jenis || "-")}</div>
+                </td>
+                <td>${Number(item.sasaran) || 0}</td>
+                <td><span class="${statusClass(item.status)}">${escapeHtml(item.status || "Selesai Terpantau")}</span></td>
+                <td>${escapeHtml(item.catatan || "-")}</td>
+                <td class="no-print">
+                  <button type="button" class="btn-copy-chip" data-delete-id="${escapeHtml(item.id)}">Hapus</button>
+                </td>
+              </tr>
+            `
+            )
+            .join("");
+        }
+
+        if (countNote) {
+          const infoDesa = activeDesa !== "all" ? ` untuk desa ${activeDesa}` : " untuk semua desa";
+          countNote.textContent = `Menampilkan ${filtered.length} catatan${infoDesa}. Data tersimpan di peramban perangkat ini.`;
+        }
+      };
+
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const newItem = {
+            id: String(Date.now()),
+            tanggal: document.getElementById("inputTanggal")?.value || new Date().toISOString().slice(0, 10),
+            desa: document.getElementById("inputDesa")?.value || "Sampanahan Hilir",
+            bidan: (document.getElementById("inputBidan")?.value || "").trim() || "Bidan Desa",
+            jenis: document.getElementById("inputJenis")?.value || "Posyandu Balita & KIA",
+            sasaran: Number(document.getElementById("inputSasaran")?.value) || 0,
+            status: document.getElementById("inputStatus")?.value || "Selesai Terpantau",
+            catatan: (document.getElementById("inputCatatan")?.value || "").trim()
+          };
+          items = [newItem, ...items];
+          saveItems(items);
+          render();
+          form.reset();
+          if (tanggalInput) tanggalInput.value = new Date().toISOString().slice(0, 10);
+        });
+      }
+
+      if (tbody) {
+        tbody.addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-delete-id]");
+          if (!delBtn) return;
+          const id = delBtn.dataset.deleteId;
+          items = items.filter((i) => i.id !== id);
+          saveItems(items);
+          render();
+        });
+      }
+
+      if (desaBar) {
+        desaBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-desa]");
+          if (!btn) return;
+          activeDesa = btn.dataset.desa || "all";
+          desaBar.querySelectorAll("[data-desa]").forEach((el) => {
+            el.classList.toggle("active", el === btn);
+          });
+          render();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          query = e.target.value || "";
+          render();
+        });
+      }
+
+      if (btnResetContoh) {
+        btnResetContoh.addEventListener("click", () => {
+          items = DEFAULT_ITEMS.slice();
+          saveItems(items);
+          render();
+        });
+      }
+
+      if (btnPrint) {
+        btnPrint.addEventListener("click", () => window.print());
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
