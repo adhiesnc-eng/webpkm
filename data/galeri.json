@@ -1,0 +1,45 @@
+{
+  "updatedAt": "19 Desember 2026",
+  "items": [
+    {
+      "judul": "Posyandu Balita & Ibu Hamil — Desa Sampanahan Hilir",
+      "kategori": "Posyandu & KIA",
+      "desa": "Sampanahan Hilir",
+      "tanggal": "19 Desember 2026",
+      "gambar": "img/logo-puskesmas.png",
+      "keterangan": "Dokumentasi pelayanan Posyandu, pemantauan tumbuh kembang balita, dan pemeriksaan kesehatan ibu hamil di Desa Sampanahan Hilir."
+    },
+    {
+      "judul": "Kegiatan Posyandu & Kesehatan Ibu-Anak — Desa Sampanahan",
+      "kategori": "Posyandu & KIA",
+      "desa": "Sampanahan",
+      "tanggal": "2026",
+      "gambar": "img/logo-puskesmas.png",
+      "keterangan": "Dokumentasi kegiatan pelayanan Posyandu dan pendampingan kesehatan keluarga di Desa Sampanahan."
+    },
+    {
+      "judul": "Pelayanan Kesehatan Lapangan — Desa Sukamaju",
+      "kategori": "Kegiatan Lapangan",
+      "desa": "Sukamaju",
+      "tanggal": "2026",
+      "gambar": "img/logo-puskesmas.png",
+      "keterangan": "Dokumentasi kunjungan lapangan, pemantauan kesehatan warga, dan koordinasi kegiatan wilayah di Desa Sukamaju."
+    },
+    {
+      "judul": "Kegiatan Lapangan & Skrining Kesehatan — Desa Banjarsari",
+      "kategori": "Edukasi & Skrining",
+      "desa": "Banjarsari",
+      "tanggal": "2026",
+      "gambar": "img/logo-puskesmas.png",
+      "keterangan": "Dokumentasi pemeriksaan skrining kesehatan dan penyuluhan masyarakat di Desa Banjarsari."
+    },
+    {
+      "judul": "Pelayanan Klaster & Pemeriksaan USG di Puskesmas",
+      "kategori": "Pelayanan Klaster",
+      "desa": "Puskesmas",
+      "tanggal": "2026",
+      "gambar": "img/logo-puskesmas.png",
+      "keterangan": "Pelayanan klaster ILP, layanan KIA termasuk USG sesuai jadwal pelayanan dan indikasi klinis, serta UGD & ambulans 24 jam di UPTD Puskesmas Sampanahan."
+    }
+  ]
+}
