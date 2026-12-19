@@ -1,10 +1,11 @@
-const CACHE_NAME = "pkm-sampanahan-v1.1.5";
+const CACHE_NAME = "pkm-sampanahan-v1.1.6";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./profil.html",
   "./layanan.html",
   "./alur.html",
+  "./galeri.html",
   "./edukasi.html",
   "./skm.html",
   "./pengaduan.html",
@@ -15,6 +16,7 @@ const STATIC_ASSETS = [
   "./js/app.js",
   "./js/storage.js",
   "./data/jadwal.json",
+  "./data/galeri.json",
   "./data/nakes.json",
   "./img/logo-puskesmas.png"
 ];
