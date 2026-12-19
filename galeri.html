@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Kegiatan &amp; Dokumentasi — UPTD Puskesmas Sampanahan</title>
+  <meta name="description" content="Dokumentasi kegiatan pelayanan, Posyandu per desa, skrining kesehatan, dan kegiatan lapangan UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Galeri Kegiatan &amp; Dokumentasi — UPTD Puskesmas Sampanahan">
+  <meta property="og:description" content="Dokumentasi kegiatan per desa, pelayanan klaster, skrining kesehatan, dan kegiatan lapangan UPTD Puskesmas Sampanahan.">
+  <meta property="og:image" content="img/logo-puskesmas.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .galeri-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e2e8f0;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .galeri-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .galeri-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .galeri-subfilter {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:085822248212">Telepon: 0858-2224-8212</a>
+        <button type="button" class="btn-copy-chip" data-copy="0858-2224-8212">Salin</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sampanahan">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
+          <span>Dinas Kesehatan Kabupaten Kotabaru</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Galeri Kegiatan &amp; Dokumentasi</h1>
+      <p>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</p>
+      <div class="live-status open" data-live-status style="margin-top: 10px; margin-bottom: 0;">
+        <span class="dot"></span> Memuat status layanan (WITA)...
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section" style="margin-top: 0;">
+      <div class="section-header">
+        <h2 class="section-title">Dokumentasi Kegiatan per Desa &amp; Unit</h2>
+        <div class="hero-actions no-print">
+          <a href="layanan.html" class="btn btn-primary">Lihat Layanan &amp; Jadwal</a>
+          <a href="tel:085822248212" class="btn btn-wa">Hubungi 0858-2224-8212</a>
+        </div>
+      </div>
+
+      <div class="filter-bar no-print" id="galeriFilterBar">
+        <div class="filter-chips" role="group" aria-label="Filter Kategori Kegiatan">
+          <button type="button" class="chip-btn active" data-galeri-kategori="all">Semua Kategori</button>
+          <button type="button" class="chip-btn" data-galeri-kategori="Posyandu & KIA">Posyandu &amp; KIA</button>
+          <button type="button" class="chip-btn" data-galeri-kategori="Kegiatan Lapangan">Kegiatan Lapangan</button>
+          <button type="button" class="chip-btn" data-galeri-kategori="Pelayanan Klaster">Pelayanan Klaster</button>
+          <button type="button" class="chip-btn" data-galeri-kategori="Edukasi & Skrining">Edukasi &amp; Skrining</button>
+        </div>
+        <input type="search" id="galeriSearch" class="search-input" placeholder="Cari kegiatan, nama desa, atau keterangan...">
+      </div>
+
+      <div class="filter-bar no-print galeri-subfilter" id="galeriDesaBar">
+        <div class="filter-chips" role="group" aria-label="Filter Desa atau Lokasi Kegiatan">
+          <button type="button" class="chip-btn active" data-galeri-desa="all">Semua Desa / Lokasi</button>
+          <button type="button" class="chip-btn" data-galeri-desa="Sampanahan Hilir">Sampanahan Hilir</button>
+          <button type="button" class="chip-btn" data-galeri-desa="Sampanahan">Sampanahan</button>
+          <button type="button" class="chip-btn" data-galeri-desa="Sukamaju">Sukamaju</button>
+          <button type="button" class="chip-btn" data-galeri-desa="Banjarsari">Banjarsari</button>
+          <button type="button" class="chip-btn" data-galeri-desa="Puskesmas">Puskesmas</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="galeriGrid"></div>
+
+      <p class="meta-note" id="galeriStatus" style="margin-top: 12px;"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kab. Kotabaru.</p>
+          <p style="margin-top: 8px; font-style: italic; font-weight: 600;">
+            &ldquo;Pian Sigar, Berkah Bagi Kami&rdquo;
+          </p>
+          <p style="margin-top: 8px; font-size: 0.88rem;">
+            HP/WA: <a href="tel:085822248212">0858-2224-8212</a><br>
+            Email: <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="galeri.html">Galeri Kegiatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Media Sosial &amp; Partisipasi</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">IG: @uptd.puskesmas_sampanahan</a></li>
+            <li><a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">FB: @puskesmas_sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">TikTok: @pkm.sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">TikTok UGD: @ugdcepat.sampanahan</a></li>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    (async function initGaleriJson() {
+      const grid = document.getElementById("galeriGrid");
+      const filterBar = document.getElementById("galeriFilterBar");
+      const desaBar = document.getElementById("galeriDesaBar");
+      const searchInput = document.getElementById("galeriSearch");
+      const statusEl = document.getElementById("galeriStatus");
+      if (!grid) return;
+
+      let activeKategori = "all";
+      let activeDesa = "all";
+      let query = "";
+
+      const escapeHtml = (value = "") =>
+        String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const renderItems = (items) => {
+        if (!Array.isArray(items) || !items.length) {
+          grid.innerHTML = `<article class="card"><h3>Belum Ada Dokumentasi</h3><p>Data kegiatan akan tampil setelah ditambahkan pada berkas <code>data/galeri.json</code>.</p></article>`;
+          return;
+        }
+
+        grid.innerHTML = items.map((item) => {
+          const kategori = item.kategori || "Kegiatan Lapangan";
+          const desa = item.desa || "Puskesmas";
+          const judul = item.judul || "Dokumentasi Kegiatan Puskesmas";
+          const tanggal = item.tanggal ? ` &bull; ${escapeHtml(item.tanggal)}` : "";
+          const gambar = item.gambar || "img/logo-puskesmas.png";
+          const keterangan = item.keterangan || "";
+
+          return `
+            <article class="card" data-kategori="${escapeHtml(kategori)}" data-desa="${escapeHtml(desa)}">
+              <img src="${escapeHtml(gambar)}" alt="${escapeHtml(judul)}" class="galeri-thumb" loading="lazy">
+              <div class="galeri-badges">
+                <span class="badge badge-soft">${escapeHtml(kategori)}</span>
+                <span class="badge badge-soft">Desa/Lokasi: ${escapeHtml(desa)}</span>
+              </div>
+              <div class="galeri-meta">${escapeHtml(desa)}${tanggal}</div>
+              <h3>${escapeHtml(judul)}</h3>
+              <p>${escapeHtml(keterangan)}</p>
+            </article>
+          `;
+        }).join("");
+      };
+
+      const applyFilter = () => {
+        const cards = Array.from(grid.querySelectorAll(".card"));
+        const q = query.trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const katMatch = activeKategori === "all" || card.dataset.kategori === activeKategori;
+          const desaMatch = activeDesa === "all" || card.dataset.desa === activeDesa;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          const visible = katMatch && desaMatch && textMatch;
+          card.style.display = visible ? "" : "none";
+          if (visible) shown += 1;
+        });
+
+        if (statusEl) {
+          const infoDesa = activeDesa !== "all" ? ` di ${activeDesa}` : "";
+          const infoKat = activeKategori !== "all" ? ` (${activeKategori})` : "";
+          const infoQ = q ? ` dengan kata kunci "${searchInput.value.trim()}"` : "";
+          statusEl.textContent = `Menampilkan ${shown} dokumentasi${infoDesa}${infoKat}${infoQ}.`;
+        }
+      };
+
+      try {
+        const res = await fetch("data/galeri.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          renderItems(data.items || []);
+        } else {
+          renderItems([]);
+        }
+      } catch (_) {
+        renderItems([]);
+      }
+
+      if (filterBar) {
+        filterBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-galeri-kategori]");
+          if (!btn) return;
+          activeKategori = btn.dataset.galeriKategori || "all";
+          filterBar.querySelectorAll("[data-galeri-kategori]").forEach((el) => {
+            el.classList.toggle("active", el === btn);
+          });
+          applyFilter();
+        });
+      }
+
+      if (desaBar) {
+        desaBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-galeri-desa]");
+          if (!btn) return;
+          activeDesa = btn.dataset.galeriDesa || "all";
+          desaBar.querySelectorAll("[data-galeri-desa]").forEach((el) => {
+            el.classList.toggle("active", el === btn);
+          });
+          applyFilter();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          query = e.target.value || "";
+          applyFilter();
+        });
+      }
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
