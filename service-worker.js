@@ -1,4 +1,4 @@
-const CACHE_NAME = "pkm-sampanahan-v1.1.8";
+const CACHE_NAME = "pkm-sampanahan-v1.1.9";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -17,6 +17,7 @@ const STATIC_ASSETS = [
   "./js/storage.js",
   "./data/jadwal.json",
   "./data/galeri.json",
+  "./data/pemberitahuan.json",
   "./data/nakes.json",
   "./img/logo-puskesmas.png"
 ];
