@@ -1,4 +1,4 @@
-const CACHE_NAME = "pkm-sampanahan-v1.1.7";
+const CACHE_NAME = "pkm-sampanahan-v1.1.8";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
