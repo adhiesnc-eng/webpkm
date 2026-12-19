@@ -19,14 +19,64 @@
 
   <link rel="stylesheet" href="css/style.css">
   <style>
+    .galeri-thumb-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
     .galeri-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
       border-radius: 10px;
       background: #e2e8f0;
-      margin-bottom: 12px;
       display: block;
+    }
+
+    .galeri-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .galeri-thumbs-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .galeri-mini-btn {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      flex: 0 0 58px;
+      height: 40px;
+      overflow: hidden;
+      opacity: 0.72;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .galeri-mini-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .galeri-mini-btn.active,
+    .galeri-mini-btn:hover {
+      opacity: 1;
+      border-color: var(--primary, #0f766e);
     }
 
     .galeri-badges {
@@ -177,7 +227,7 @@
 
   <script type="module" src="js/app.js"></script>
   <script>
-    (async function initGaleriJson() {
+    (async function initGaleriMultiFoto() {
       const grid = document.getElementById("galeriGrid");
       const filterBar = document.getElementById("galeriFilterBar");
       const desaBar = document.getElementById("galeriDesaBar");
@@ -197,23 +247,52 @@
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
 
+      const normalizePhotos = (gambar) => {
+        if (Array.isArray(gambar)) {
+          const clean = gambar.map((g) => String(g || "").trim()).filter(Boolean);
+          return clean.length ? clean : ["img/logo-puskesmas.png"];
+        }
+        if (typeof gambar === "string" && gambar.trim()) {
+          return [gambar.trim()];
+        }
+        return ["img/logo-puskesmas.png"];
+      };
+
       const renderItems = (items) => {
         if (!Array.isArray(items) || !items.length) {
           grid.innerHTML = `<article class="card"><h3>Belum Ada Dokumentasi</h3><p>Data kegiatan akan tampil setelah ditambahkan pada berkas <code>data/galeri.json</code>.</p></article>`;
           return;
         }
 
-        grid.innerHTML = items.map((item) => {
+        grid.innerHTML = items.map((item, idx) => {
           const kategori = item.kategori || "Kegiatan Lapangan";
           const desa = item.desa || "Puskesmas";
           const judul = item.judul || "Dokumentasi Kegiatan Puskesmas";
           const tanggal = item.tanggal ? ` &bull; ${escapeHtml(item.tanggal)}` : "";
-          const gambar = item.gambar || "img/logo-puskesmas.png";
+          const photos = normalizePhotos(item.gambar);
           const keterangan = item.keterangan || "";
+
+          const badgeCount = photos.length > 1
+            ? `<span class="galeri-count" data-galeri-counter="${idx}">1 / ${photos.length} foto</span>`
+            : "";
+
+          const stripHtml = photos.length > 1
+            ? `<div class="galeri-thumbs-strip" role="group" aria-label="Pilih foto ${escapeHtml(judul)}">
+                ${photos.map((src, pIdx) => `
+                  <button type="button" class="galeri-mini-btn${pIdx === 0 ? " active" : ""}" data-galeri-card="${idx}" data-photo-src="${escapeHtml(src)}" data-photo-index="${pIdx}" data-photo-total="${photos.length}" aria-label="Foto ${pIdx + 1} dari ${photos.length}">
+                    <img src="${escapeHtml(src)}" alt="${escapeHtml(judul)} — foto ${pIdx + 1}" loading="lazy">
+                  </button>
+                `).join("")}
+              </div>`
+            : "";
 
           return `
             <article class="card" data-kategori="${escapeHtml(kategori)}" data-desa="${escapeHtml(desa)}">
-              <img src="${escapeHtml(gambar)}" alt="${escapeHtml(judul)}" class="galeri-thumb" loading="lazy">
+              <div class="galeri-thumb-wrap">
+                <img src="${escapeHtml(photos[0])}" alt="${escapeHtml(judul)}" class="galeri-thumb" data-galeri-main="${idx}" loading="lazy">
+                ${badgeCount}
+              </div>
+              ${stripHtml}
               <div class="galeri-badges">
                 <span class="badge badge-soft">${escapeHtml(kategori)}</span>
                 <span class="badge badge-soft">Desa/Lokasi: ${escapeHtml(desa)}</span>
@@ -225,6 +304,29 @@
           `;
         }).join("");
       };
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".galeri-mini-btn");
+        if (!btn) return;
+        const cardIdx = btn.dataset.galeriCard;
+        const photoSrc = btn.dataset.photoSrc;
+        const photoIndex = Number(btn.dataset.photoIndex || 0);
+        const photoTotal = Number(btn.dataset.photoTotal || 1);
+
+        const mainImg = grid.querySelector(`[data-galeri-main="${cardIdx}"]`);
+        if (mainImg && photoSrc) {
+          mainImg.src = photoSrc;
+        }
+
+        const counterEl = grid.querySelector(`[data-galeri-counter="${cardIdx}"]`);
+        if (counterEl) {
+          counterEl.textContent = `${photoIndex + 1} / ${photoTotal} foto`;
+        }
+
+        grid.querySelectorAll(`.galeri-mini-btn[data-galeri-card="${cardIdx}"]`).forEach((el) => {
+          el.classList.toggle("active", el === btn);
+        });
+      });
 
       const applyFilter = () => {
         const cards = Array.from(grid.querySelectorAll(".card"));
@@ -244,7 +346,7 @@
           const infoDesa = activeDesa !== "all" ? ` di ${activeDesa}` : "";
           const infoKat = activeKategori !== "all" ? ` (${activeKategori})` : "";
           const infoQ = q ? ` dengan kata kunci "${searchInput.value.trim()}"` : "";
-          statusEl.textContent = `Menampilkan ${shown} dokumentasi${infoDesa}${infoKat}${infoQ}.`;
+          statusEl.textContent = `Menampilkan ${shown} kegiatan${infoDesa}${infoKat}${infoQ}.`;
         }
       };
 
