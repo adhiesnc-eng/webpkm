@@ -78,7 +78,7 @@
         </div>
       </div>
 
-      <div class="filter-bar no-print">
+      <div class="filter-bar no-print" id="jadwalFilterBar">
         <div class="filter-chips">
           <button type="button" class="chip-btn active" data-jadwal-filter="all">Semua</button>
           <button type="button" class="chip-btn" data-jadwal-filter="24jam">Siaga 24 Jam</button>
@@ -98,37 +98,37 @@
             </tr>
           </thead>
           <tbody id="jadwalTableBody">
-            <tr>
+            <tr data-tipe="24jam">
               <td><strong>UGD &amp; Ruang Persalinan</strong></td>
               <td>Senin – Minggu</td>
               <td>24 Jam</td>
               <td>Pelayanan kegawatdaruratan &amp; rujukan ambulans</td>
             </tr>
-            <tr>
+            <tr data-tipe="poli">
               <td><strong>Poli Umum &amp; Lansia</strong></td>
               <td>Senin – Jum'at</td>
               <td>08.00 – 12.00 WITA</td>
               <td>Pemeriksaan kesehatan umum &amp; penyakit tidak menular</td>
             </tr>
-            <tr>
+            <tr data-tipe="poli">
               <td><strong>Poli KIA, KB &amp; Imunisasi</strong></td>
               <td>Senin – Jum'at</td>
               <td>08.00 – 12.00 WITA</td>
               <td>Pemeriksaan kehamilan (ANC), nifas, KB, dan imunisasi dasar</td>
             </tr>
-            <tr>
+            <tr data-tipe="poli">
               <td><strong>Poli Gigi &amp; Mulut</strong></td>
               <td>Senin – Jum'at</td>
               <td>08.00 – 12.00 WITA</td>
               <td>Pelayanan kesehatan gigi dan mulut</td>
             </tr>
-            <tr>
+            <tr data-tipe="poli">
               <td><strong>Laboratorium &amp; Farmasi</strong></td>
               <td>Senin – Jum'at</td>
               <td>Mengikuti Jam Poli</td>
               <td>Pemeriksaan penunjang &amp; pelayanan obat</td>
             </tr>
-            <tr>
+            <tr data-tipe="poli">
               <td><strong>Cek Kesehatan Gratis (CKG)</strong></td>
               <td>Senin – Jum'at</td>
               <td>08.00 – 12.00 WITA</td>
@@ -141,13 +141,16 @@
     </section>
 
     <section class="section" id="ketersediaanUnit">
-      <h2 class="section-title">Ketersediaan Pemeriksaan &amp; Layanan per Unit</h2>
+      <div class="section-header">
+        <h2 class="section-title">Ketersediaan Pemeriksaan &amp; Layanan per Unit</h2>
+        <input type="search" id="searchUnitLayanan" class="search-input no-print" placeholder="Cari layanan (misal: USG, lab, KB, UGD)...">
+      </div>
       <p class="meta-note" style="margin-top: -6px; margin-bottom: 14px;">
         Informasi umum jenis layanan dan pemeriksaan. Jika Anda datang dari jarak jauh, silakan konfirmasi jadwal atau ketersediaan pelayanan melalui <a href="tel:085822248212">0858-2224-8212</a>.
       </p>
 
-      <div class="grid-2">
-        <div class="card">
+      <div class="grid-2" id="unitCardsGrid">
+        <div class="card" data-unit-card>
           <span class="badge badge-soft">Laboratorium</span>
           <h3>Pemeriksaan Laboratorium</h3>
           <ul style="padding-left: 18px; color: var(--text-muted); font-size: 0.92rem;">
@@ -157,7 +160,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-unit-card>
           <span class="badge badge-soft">Klaster 2 &bull; Ibu &amp; Anak</span>
           <h3>Layanan Kebidanan &amp; KIA</h3>
           <ul style="padding-left: 18px; color: var(--text-muted); font-size: 0.92rem;">
@@ -167,7 +170,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-unit-card>
           <span class="badge badge-soft">Klaster 3 &amp; Klaster 4</span>
           <h3>Dewasa, Lansia &amp; Penyakit Menular</h3>
           <ul style="padding-left: 18px; color: var(--text-muted); font-size: 0.92rem;">
@@ -176,7 +179,7 @@
           </ul>
         </div>
 
-        <div class="card">
+        <div class="card" data-unit-card>
           <span class="badge badge-soft">UGD, Rawat Inap &amp; Farmasi</span>
           <h3>Gawat Darurat, Rawat Inap &amp; Obat</h3>
           <ul style="padding-left: 18px; color: var(--text-muted); font-size: 0.92rem;">
@@ -185,6 +188,7 @@
           </ul>
         </div>
       </div>
+      <p class="meta-note" id="unitFilterStatus" style="margin-top: 10px;"></p>
     </section>
 
     <section class="section">
@@ -246,5 +250,74 @@
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <script>
+    (function initLayananEnhancements() {
+      const filterBar = document.getElementById("jadwalFilterBar");
+      const searchJadwal = document.getElementById("searchJadwal");
+      const tableBody = document.getElementById("jadwalTableBody");
+      const searchUnit = document.getElementById("searchUnitLayanan");
+      const unitCards = Array.from(document.querySelectorAll("[data-unit-card]"));
+      const unitStatus = document.getElementById("unitFilterStatus");
+      const btnPrint = document.getElementById("btnPrint");
+
+      let activeType = "all";
+      let jadwalQuery = "";
+
+      const applyJadwalFilter = () => {
+        if (!tableBody) return;
+        const rows = Array.from(tableBody.querySelectorAll("tr"));
+        const q = jadwalQuery.trim().toLowerCase();
+        rows.forEach((row) => {
+          const typeMatch = activeType === "all" || row.dataset.tipe === activeType;
+          const textMatch = !q || row.textContent.toLowerCase().includes(q);
+          row.style.display = typeMatch && textMatch ? "" : "none";
+        });
+      };
+
+      if (filterBar) {
+        filterBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-jadwal-filter]");
+          if (!btn) return;
+          activeType = btn.dataset.jadwalFilter || "all";
+          filterBar.querySelectorAll("[data-jadwal-filter]").forEach((el) => {
+            el.classList.toggle("active", el === btn);
+          });
+          applyJadwalFilter();
+        });
+      }
+
+      if (searchJadwal) {
+        searchJadwal.addEventListener("input", (e) => {
+          jadwalQuery = e.target.value || "";
+          applyJadwalFilter();
+        });
+      }
+
+      const applyUnitFilter = () => {
+        if (!unitCards.length) return;
+        const q = (searchUnit ? searchUnit.value : "").trim().toLowerCase();
+        let visibleCount = 0;
+        unitCards.forEach((card) => {
+          const matched = !q || card.textContent.toLowerCase().includes(q);
+          card.style.display = matched ? "" : "none";
+          if (matched) visibleCount += 1;
+        });
+        if (unitStatus) {
+          unitStatus.textContent = q
+            ? `Menampilkan ${visibleCount} unit layanan untuk kata kunci "${searchUnit.value.trim()}".`
+            : "";
+        }
+      };
+
+      if (searchUnit) {
+        searchUnit.addEventListener("input", applyUnitFilter);
+      }
+
+      if (btnPrint && !btnPrint.dataset.boundPrint) {
+        btnPrint.dataset.boundPrint = "1";
+        btnPrint.addEventListener("click", () => window.print());
+      }
+    })();
+  </script>
 </body>
 </html>
