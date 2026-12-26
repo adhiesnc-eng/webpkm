@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</title>
+  <meta name="description" content="Portal informasi layanan kesehatan, jadwal poli, alur pelayanan, UGD 24 jam, survei kepuasan masyarakat, dan pengaduan UPTD Puskesmas Sampanahan, Kabupaten Kotabaru.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru">
+  <meta property="og:description" content="Informasi layanan poli, jadwal pelayanan, alur pelayanan, UGD &amp; ambulans 24 jam, survei SKM, dan kanal pengaduan masyarakat.">
+  <meta property="og:image" content="img/logo-puskesmas.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:085822248212">Telepon: 0858-2224-8212</a>
+        <button type="button" class="btn-copy-chip" data-copy="0858-2224-8212">Salin</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sampanahan">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
+          <span>Dinas Kesehatan Kabupaten Kotabaru</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="live-status open" data-live-status>
+          <span class="dot"></span> Memuat status layanan (WITA)...
+        </div>
+        <h1>Portal Informasi &amp; Pelayanan UPTD Puskesmas Sampanahan</h1>
+        <p>Akses informasi jadwal pelayanan poli, alur pendaftaran JKN/BPJS, layanan gawat darurat &amp; ambulans, serta survei kepuasan dan pengaduan masyarakat.</p>
+        <div class="hero-actions">
+          <a href="layanan.html" class="btn btn-white">Lihat Jadwal &amp; Layanan</a>
+          <a href="alur.html" class="btn btn-outline-white">Alur Pelayanan</a>
+          <a href="skm.html" class="btn btn-outline-white">Isi Survei SKM</a>
+          <a href="https://ugdsampanahan.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">Portal UGD</a>
+          <button type="button" class="btn btn-wa" data-share-wa>Bagikan ke WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Jam Operasional Pelayanan</h3>
+        <ul id="heroJamList">
+          <li><span>Senin – Kamis</span><strong>08.00 – 12.00 WITA</strong></li>
+          <li><span>Jumat</span><strong>08.00 – 11.30 WITA</strong></li>
+          <li><span>UGD &amp; Persalinan</span><strong>24 Jam Setiap Hari</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="notice-banner" id="infoBanner" role="region" aria-label="Informasi Layanan">
+      <div class="notice-banner-content">
+        <span class="notice-tag">Info Layanan</span>
+        <div>
+          <strong>Pelayanan Poli Reguler &amp; UGD 24 Jam Tetap Berjalan</strong>
+          <p>
+            Siapkan KTP/KK serta kartu BPJS/JKN saat berkunjung. Untuk kondisi darurat di luar jam poli, segera ke UGD atau hubungi 0858-2224-8212.
+            <a href="alur.html">Lihat Alur Pelayanan &rarr;</a>
+          </p>
+        </div>
+      </div>
+      <button type="button" class="notice-close" id="closeBannerBtn" aria-label="Tutup pengumuman">&times;</button>
+    </div>
+
+    <section class="section" style="margin-top: 0;">
+      <h2 class="section-title">Akses Cepat Masyarakat</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">+</div>
+          <h3>Jenis Pelayanan &amp; Poli</h3>
+          <p>Informasi Poli Umum, KIA/KB &amp; Imunisasi, Poli Gigi, Laboratorium, Farmasi, CKG, dan UGD 24 jam.</p>
+          <p style="margin-top: 12px;"><a href="layanan.html">Lihat Jadwal &rarr;</a></p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#9733;</div>
+          <h3>Survei Kepuasan (SKM)</h3>
+          <p>Sampaikan penilaian mutu pelayanan setelah berkunjung ke UPTD Puskesmas Sampanahan.</p>
+          <p style="margin-top: 12px;"><a href="skm.html">Isi Survei &rarr;</a></p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">!</div>
+          <h3>Kanal Pengaduan &amp; Saran</h3>
+          <p>Sampaikan keluhan, pertanyaan, atau saran perbaikan layanan secara tertata dan mudah.</p>
+          <p style="margin-top: 12px;"><a href="pengaduan.html">Kirim Masukan &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="infoAntreanJkn">
+      <div class="card" style="border-left: 5px solid var(--primary, #0f766e); background: #f8fafc;">
+        <span class="badge badge-soft">Pendaftaran Online &amp; Cek Status JKN</span>
+        <h3>Layanan Peserta BPJS Kesehatan / Mobile JKN</h3>
+        <p style="margin-bottom: 10px;">
+          Peserta JKN/BPJS Kesehatan yang terdaftar di FKTP <strong>UPTD Puskesmas Sampanahan</strong> dapat
+          mengecek status kepesertaan melalui kanal resmi <strong>PASTI BPJS Kesehatan</strong> atau aplikasi
+          <strong>Mobile JKN</strong> sebelum datang ke loket (tautan dibuka di tab baru agar data Anda tetap aman).
+        </p>
+        <p class="meta-note" style="margin-bottom: 12px;">
+          Siapkan <strong>KTP/KK</strong> dan <strong>Buku KIA</strong> (bila pemeriksaan ibu/anak atau rencana konsultasi
+          <strong>USG</strong> sesuai jadwal/indikasi klinis) saat datang ke loket. Untuk kondisi darurat, tidak perlu
+          menunggu antrean online—segera ke <strong>UGD 24 Jam</strong> atau hubungi
+          <a href="tel:085822248212"><strong>0858-2224-8212</strong></a>.
+        </p>
+        <div class="hero-actions no-print">
+          <a href="https://pasti.bpjs-kesehatan.go.id/cek/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cek Status JKN (PASTI)</a>
+          <a href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mobile JKN (Android)</a>
+          <a href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mobile JKN (iPhone)</a>
+          <a href="alur.html" class="btn btn-outline">Lihat Alur Pelayanan</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Alur Singkat Pelayanan Rawat Jalan</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>1. Kedatangan, Antrian &amp; Loket</strong>
+          <p>Pasien datang, mengambil antrian, lalu menuju Loket Pendaftaran untuk verifikasi berkas dan persyaratan.</p>
+        </div>
+        <div class="card">
+          <strong>2. Ruang Pelayanan &amp; Laboratorium</strong>
+          <p>Pemeriksaan di ruang pelayanan sesuai kebutuhan (Umum, Gigi &amp; Mulut, KIA/KB, MTBS, Gizi, TB, PKPR) dan Laboratorium bila perlu.</p>
+        </div>
+        <div class="card">
+          <strong>3. Farmasi, Administrasi &amp; Tindak Lanjut</strong>
+          <p>Menuju Farmasi, Administrasi, lalu Pasien Pulang—atau diarahkan ke Rawat Inap maupun Rujuk sesuai indikasi.</p>
+        </div>
+      </div>
+      <p class="meta-note"><a href="alur.html">Lihat bagan &amp; tabel alur pelayanan lengkap &rarr;</a></p>
+    </section>
+
+    <section class="section" id="panduanPersiapan">
+      <div class="section-header-row">
+        <h2 class="section-title" style="margin-bottom: 0;">Panduan Persiapan Berobat &amp; Rujukan Ambulans</h2>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan ke WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <span class="badge badge-soft">Rawat Jalan &amp; Poli</span>
+          <h3>Checklist Persiapan Berobat</h3>
+          <ul class="guide-checklist">
+            <li><strong>Identitas Diri:</strong> Siapkan KTP atau Kartu Keluarga (KK) asli/salinan yang sesuai data kependudukan.</li>
+            <li><strong>Kepesertaan JKN/BPJS:</strong> Bawa kartu BPJS/JKN atau buka aplikasi Mobile JKN yang aktif (bila menggunakan jaminan).</li>
+            <li><strong>Riwayat &amp; Obat Rutin:</strong> Catat nama obat yang sedang dikonsumsi, riwayat alergi obat, atau hasil pemeriksaan sebelumnya.</li>
+            <li><strong>Keperluan Khusus (Bila Ada):</strong> Bawa Buku KIA untuk pemeriksaan ibu hamil/balita atau surat kontrol/rujukan bila ada.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-soft">UGD 24 Jam &amp; Ambulans</span>
+          <h3>Alur &amp; Persiapan Rujukan Darurat</h3>
+          <ul class="guide-checklist">
+            <li><strong>Kapan ke UGD / Ambulans:</strong> Sesak napas berat, nyeri dada hebat, penurunan kesadaran, perdarahan/cedera berat, kejang, atau tanda bahaya persalinan.</li>
+            <li><strong>Informasi Saat Menghubungi Petugas:</strong> Sebutkan lokasi/desa di Kecamatan Sampanahan, kondisi utama pasien, serta nomor HP keluarga yang bisa dihubungi.</li>
+            <li><strong>Pendamping &amp; Barang Penting:</strong> Siapkan 1–2 anggota keluarga pendamping, KTP/KK &amp; kartu JKN pasien, serta pakaian ganti seperlunya.</li>
+            <li><strong>Ikuti Arahan Petugas:</strong> Tunggu di titik jemput yang jelas dan hindari kerumunan berlebih di sekitar pasien saat evakuasi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Tanya Jawab Umum (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Jam berapa pelayanan poli buka dan kapan UGD melayani?</summary>
+          <div class="faq-body">
+            Poli rawat jalan melayani pada jam kerja (Senin–Kamis 08.00–12.00 WITA, Jumat 08.00–11.30 WITA; pelayanan poli umumnya mulai pukul 08.00 WITA). Untuk <strong>UGD &amp; Persalinan</strong> serta koordinasi rujukan ambulans, layanan buka <strong>24 jam setiap hari</strong>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Dokumen apa saja yang perlu dibawa saat berobat?</summary>
+          <div class="faq-body">
+            Bawa identitas diri (KTP/KK) serta kartu BPJS/JKN atau akun Mobile JKN yang aktif. Bila ada, sertakan juga buku KIA untuk pemeriksaan ibu dan anak atau catatan obat rutin yang sedang dikonsumsi.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bagaimana prosedur layanan CKG, imunisasi, dan KB?</summary>
+          <div class="faq-body">
+            Masyarakat dapat datang langsung sesuai jadwal pelayanan di UPTD Puskesmas Sampanahan atau mengikuti jadwal kegiatan pelayanan di wilayah Kecamatan Sampanahan.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah saya harus mencantumkan NIK atau data pribadi di SKM dan pengaduan?</summary>
+          <div class="faq-body">
+            Tidak perlu. Pengisian <a href="skm.html">Survei SKM</a> dan <a href="pengaduan.html">Kanal Pengaduan</a> boleh menggunakan nama samaran atau anonim, serta <strong>tidak meminta NIK, nomor rekam medis, maupun data pribadi sensitif</strong>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bagaimana alurnya jika ada pasien darurat di luar jam poli?</summary>
+          <div class="faq-body">
+            Segera arahkan pasien ke <strong>UGD UPTD Puskesmas Sampanahan</strong> atau hubungi nomor layanan darurat/ambulans <strong>0858-2224-8212</strong>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="kontakResmi">
+      <div class="card">
+        <h3>Lokasi &amp; Kontak Resmi UPTD Puskesmas Sampanahan</h3>
+        <p style="margin-bottom: 12px;">
+          <strong>Alamat:</strong> Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kabupaten Kotabaru, Provinsi Kalimantan Selatan.<br>
+          <strong>Telepon / HP:</strong> <a href="tel:085822248212">0858-2224-8212</a>
+          <button type="button" class="btn-copy-chip" style="color: var(--primary-dark); background: var(--primary-light); border-color: #99f6e4; margin-left: 6px;" data-copy="0858-2224-8212">Salin</button><br>
+          <strong>Email:</strong> <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+        </p>
+        <p style="margin-bottom: 14px; font-size: 0.9rem;">
+          <strong>Media Sosial Resmi:</strong><br>
+          Instagram: <a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">@uptd.puskesmas_sampanahan</a> &bull;
+          Facebook: <a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">@puskesmas_sampanahan</a><br>
+          TikTok: <a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">@pkm.sampanahan</a> &bull;
+          <a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">@ugdcepat.sampanahan</a>
+        </p>
+        <div class="hero-actions">
+          <a href="https://maps.app.goo.gl/bLQy5GtsYEqnBm3t5" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Peta Lokasi</a>
+          <a href="https://ugdsampanahan.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Portal UGD (ugdsampanahan.my.id)</a>
+          <a href="https://wa.me/6285822248212" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Chat WhatsApp</a>
+          <button type="button" class="btn btn-wa no-print" data-share-wa>Bagikan Halaman</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kab. Kotabaru.</p>
+          <p style="margin-top: 8px; font-style: italic; font-weight: 600;">
+            &ldquo;Pian Sigar, Berkah Bagi Kami&rdquo;
+          </p>
+          <p style="margin-top: 8px; font-size: 0.88rem;">
+            HP/WA: <a href="tel:085822248212">0858-2224-8212</a><br>
+            Email: <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="galeri.html">Galeri Kegiatan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Media Sosial &amp; Partisipasi</h4>
+          <ul>
+            <li><a href="https://ugdsampanahan.my.id" target="_blank" rel="noopener noreferrer">Portal UGD (ugdsampanahan.my.id)</a></li>
+            <li><a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">IG: @uptd.puskesmas_sampanahan</a></li>
+            <li><a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">FB: @puskesmas_sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">TikTok: @pkm.sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">TikTok UGD: @ugdcepat.sampanahan</a></li>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
