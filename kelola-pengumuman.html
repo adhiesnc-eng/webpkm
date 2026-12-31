@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pemberitahuan &amp; Pop-up — UPTD Puskesmas Sampanahan</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="img/logo-puskesmas.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .pm-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border, #dbe5e8);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .pm-switch-row strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text, #0f172a);
+    }
+    .pm-switch-row small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted, #475569);
+      margin-top: 2px;
+    }
+    .pm-img-preview-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+    .pm-img-preview-box img {
+      max-width: 100%;
+      max-height: 240px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 10px auto;
+      object-fit: contain;
+    }
+    .pm-mono-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .pm-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pm-modal-img {
+      max-width: 100%;
+      max-height: 260px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 0 14px 0;
+      object-fit: cover;
+    }
+    @media print {
+      .blud-modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar no-print">
+    <div class="container">
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <div class="top-bar-actions">
+        <a href="tel:085822248212">Telepon: 0858-2224-8212</a>
+        <button type="button" class="btn-copy-chip" data-copy="0858-2224-8212">Salin</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="no-print">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sampanahan">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
+          <span>Dinas Kesehatan Kabupaten Kotabaru</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="alur.html">Alur Pelayanan</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Kelola Pemberitahuan &amp; Pop-up</h1>
+      <p>UPTD Puskesmas Sampanahan — Atur status ON/OFF, isi pemberitahuan, dan sinkronkan ke beranda secara real-time.</p>
+      <div class="live-status open" data-live-status style="margin-top: 10px; margin-bottom: 0;">
+        <span class="dot"></span> Memuat status layanan (WITA)...
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="pmStatusAlert" style="display:none; margin-bottom: 16px;"></div>
+
+    <div class="pm-preset-bar no-print" role="group" aria-label="Pilih Jenis Pemberitahuan Cepat">
+      <button type="button" class="chip-btn active" data-preset="pemberitahuan.json">Pemberitahuan Layanan</button>
+      <button type="button" class="chip-btn" data-preset="posyandu.json">Jadwal Posyandu</button>
+      <button type="button" class="chip-btn" data-preset="libur-nasional.json">Hari Libur Nasional</button>
+      <button type="button" class="chip-btn" data-preset="lainnya.json">Pemberitahuan Lainnya</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Form Pengaturan ON/OFF, Isi &amp; Foto</h3>
+
+        <form id="pmEditorForm">
+          <div class="form-group">
+            <label for="pmJenisSelect">Jenis Pemberitahuan / File JSON di Folder <code>data/</code></label>
+            <select id="pmJenisSelect">
+              <option value="pemberitahuan.json">Pemberitahuan Layanan (data/pemberitahuan.json)</option>
+              <option value="posyandu.json">Jadwal Posyandu (data/posyandu.json)</option>
+              <option value="libur-nasional.json">Hari Libur Nasional (data/libur-nasional.json)</option>
+              <option value="lainnya.json">Pemberitahuan Lainnya (data/lainnya.json)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="pm-switch-row" for="pmAktifToggle">
+              <span>
+                <strong id="pmStatusLabel">Status Pemberitahuan: ON (Aktif)</strong>
+                <small>Aktifkan (ON) untuk menampilkan pemberitahuan, atau matikan (OFF) untuk menyembunyikannya.</small>
+              </span>
+              <input type="checkbox" id="pmAktifToggle" checked style="width: 22px; height: 22px; accent-color: var(--primary, #0f766e); flex-shrink: 0;">
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="pmLabelInput">Label / Badge *</label>
+            <input type="text" id="pmLabelInput" required placeholder="Contoh: Jadwal Posyandu">
+          </div>
+
+          <div class="form-group">
+            <label for="pmJudulInput">Judul Pemberitahuan *</label>
+            <input type="text" id="pmJudulInput" required placeholder="Contoh: Pelayanan Posyandu Wilayah Kerja">
+          </div>
+
+          <div class="form-group">
+            <label for="pmGambarInput">Jalur Foto di Folder <code>img/</code> (Opsional)</label>
+            <input type="text" id="pmGambarInput" placeholder="Contoh: img/logo-puskesmas.png">
+            <p class="meta-note" style="margin-top: 6px;">
+              Pilih foto di bawah untuk kompres otomatis &amp; unduh file gambar ke folder <code>img/</code>, atau isi jalur file yang sudah ada di <code>img/</code>.
+            </p>
+          </div>
+
+          <div class="form-group no-print">
+            <label for="pmFotoFile">Pilih &amp; Kompres Foto (Opsional)</label>
+            <input type="file" id="pmFotoFile" accept="image/*">
+            <div class="pm-img-preview-box">
+              <img id="pmEditorImgPreview" src="img/logo-puskesmas.png" alt="Pratinjau Foto Pemberitahuan">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <button type="button" class="btn btn-outline" id="btnUnduhFotoKompres" disabled>Unduh Foto Terkompres</button>
+                <button type="button" class="btn btn-outline" id="btnHapusFoto">Kosongkan Foto</button>
+              </div>
+              <p class="meta-note" id="pmFotoInfo" style="margin-top: 8px; text-align: center;">
+                Menggunakan gambar bawaan atau jalur di kolom Foto.
+              </p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pmIsiInput">Isi Pemberitahuan Lengkap *</label>
+            <textarea id="pmIsiInput" rows="5" required placeholder="Tuliskan informasi lengkap pemberitahuan..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="pmCatatanInput">Catatan / Kontak Konfirmasi</label>
+            <textarea id="pmCatatanInput" rows="3" placeholder="Kontak konfirmasi atau alamat UPTD Puskesmas Sampanahan..."></textarea>
+          </div>
+
+          <div class="hero-actions no-print">
+            <button type="button" class="btn btn-primary" id="btnSimpanFirebase">Simpan &amp; Sinkron Firebase</button>
+            <button type="button" class="btn btn-outline" id="btnBukaPopup">Buka Pop-up</button>
+            <button type="button" class="btn btn-wa" id="btnUnduhJson">Unduh JSON</button>
+            <button type="button" class="btn btn-outline" id="btnSalinJson">Salin JSON</button>
+            <button type="button" class="btn btn-outline" id="btnSimpanBrowser">Simpan di Browser</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Pratinjau JSON (<span id="pmTargetPathText">data/pemberitahuan.json</span>)</h3>
+        <p class="meta-note" style="margin-top: 0; margin-bottom: 10px;">
+          1) Klik <strong>Simpan &amp; Sinkron Firebase</strong> agar status ON/OFF langsung berlaku di beranda untuk semua pengunjung.<br>
+          2) Opsional: klik <strong>Unduh JSON</strong> bila ingin memperbarui file statis di folder <code>data/</code>.<br>
+          3) Jika memakai gambar baru, pastikan file gambar tersedia di folder <code>img/</code> atau URL gambar publik.
+        </p>
+        <textarea id="pmJsonOutput" class="pm-mono-box" rows="18" readonly aria-label="Pratinjau JSON Pemberitahuan"></textarea>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Pop-up Pemberitahuan -->
+  <div class="blud-modal-backdrop" id="pmPopupModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmPopupJudul">
+    <div class="blud-modal-box">
+      <button type="button" class="blud-modal-close" id="pmPopupClose" aria-label="Tutup">&times;</button>
+      <span class="blud-modal-badge" id="pmPopupBadge">Pemberitahuan Layanan</span>
+      <h2 id="pmPopupJudul">Informasi &amp; Pengumuman UPTD Puskesmas Sampanahan</h2>
+      <img id="pmPopupImg" class="pm-modal-img" src="" alt="" style="display:none;">
+      <p id="pmPopupIsi"></p>
+      <p id="pmPopupCatatan" class="meta-note"></p>
+      <div class="blud-modal-actions">
+        <a href="tel:085822248212" class="btn btn-primary">Hubungi 0858-2224-8212</a>
+        <a href="layanan.html" class="btn btn-outline">Layanan &amp; Jadwal</a>
+        <button type="button" class="btn btn-outline" id="pmPopupOk">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>UPTD Puskesmas Sampanahan</h4>
+          <p>Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166, Kab. Kotabaru.</p>
+          <p style="margin-top: 8px; font-style: italic; font-weight: 600;">
+            &ldquo;Pian Sigar, Berkah Bagi Kami&rdquo;
+          </p>
+          <p style="margin-top: 8px; font-size: 0.88rem;">
+            HP/WA: <a href="tel:085822248212">0858-2224-8212</a><br>
+            Email: <a href="mailto:puskesmasperawatansampanahan@gmail.com">puskesmasperawatansampanahan@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil &amp; Tenaga Kesehatan</a></li>
+            <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+            <li><a href="alur.html">Alur Pelayanan</a></li>
+            <li><a href="edukasi.html">Edukasi Kesehatan</a></li>
+            <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Media Sosial &amp; Partisipasi</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/uptd.puskesmas_sampanahan/" target="_blank" rel="noopener noreferrer">IG: @uptd.puskesmas_sampanahan</a></li>
+            <li><a href="https://www.facebook.com/puskesmas_sampanahan" target="_blank" rel="noopener noreferrer">FB: @puskesmas_sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@pkm.sampanahan" target="_blank" rel="noopener noreferrer">TikTok: @pkm.sampanahan</a></li>
+            <li><a href="https://www.tiktok.com/@ugdcepat.sampanahan" target="_blank" rel="noopener noreferrer">TikTok UGD: @ugdcepat.sampanahan</a></li>
+            <li><a href="skm.html">Survei Kepuasan Masyarakat</a></li>
+            <li><a href="pengaduan.html">Kanal Pengaduan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, set, get } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: 'ISI_API_KEY_FIREBASE',
+      authDomain: 'ISI_PROJECT_ID.firebaseapp.com',
+      databaseURL: 'https://ISI_PROJECT_ID-default-rtdb.firebaseio.com',
+      projectId: 'ISI_PROJECT_ID',
+      storageBucket: 'ISI_PROJECT_ID.appspot.com',
+      messagingSenderId: 'ISI_SENDER_ID',
+      appId: 'ISI_APP_ID'
+    };
+
+    const isFirebaseReady = Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('ISI_'));
+    const db = isFirebaseReady ? getDatabase(initializeApp(firebaseConfig)) : null;
+    const noticeRef = db ? ref(db, 'portal_puskesmas/pemberitahuan') : null;
+
+    (function initKelolaPemberitahuan() {
+      const STORAGE_PREFIX = "pkm_sampanahan_pm_v1_";
+      const DEFAULT_KONTAK =
+        "Untuk konfirmasi jadwal pelayanan atau rujukan, hubungi 0858-2224-8212 (Jl. Alam Unda, No. 01, Desa Sampanahan Hilir, Kec. Sampanahan, Kode Pos 72166).";
+
+      const PRESETS = {
+        "pemberitahuan.json": {
+          aktif: true,
+          label: "Pemberitahuan Layanan",
+          judul: "Informasi & Pengumuman UPTD Puskesmas Sampanahan",
+          gambar: "img/logo-puskesmas.png",
+          isi: "Pelayanan UGD, Persalinan, Rawat Inap & Ambulans siaga 24 jam. Pelayanan rawat jalan/poli (termasuk KIA, KB, imunisasi, CKG, dan pemeriksaan USG sesuai jadwal pelayanan/indikasi klinis) mengikuti jadwal hari kerja dan ketentuan klinis yang berlaku.",
+          catatan: DEFAULT_KONTAK
+        },
+        "posyandu.json": {
+          aktif: true,
+          label: "Jadwal Posyandu",
+          judul: "Pelayanan Posyandu Wilayah Kerja UPTD Puskesmas Sampanahan",
+          gambar: "img/logo-puskesmas.png",
+          isi: "Kegiatan Posyandu dilaksanakan secara rutin di desa-desa wilayah kerja UPTD Puskesmas Sampanahan sesuai jadwal bidan desa dan kader setempat. Harap membawa Buku KIA, KTP/KK, dan kartu JKN/BPJS bila ada.",
+          catatan: DEFAULT_KONTAK
+        },
+        "libur-nasional.json": {
+          aktif: false,
+          label: "Hari Libur Nasional",
+          judul: "Penyesuaian Jam Pelayanan pada Hari Libur Nasional",
+          gambar: "img/logo-puskesmas.png",
+          isi: "Pelayanan rawat jalan/poli menyesuaikan hari libur nasional atau cuti bersama. Pelayanan UGD, ruang persalinan, rawat inap, dan layanan rujukan ambulans UPTD Puskesmas Sampanahan tetap beroperasi 24 jam.",
+          catatan: DEFAULT_KONTAK
+        },
+        "lainnya.json": {
+          aktif: false,
+          label: "Pemberitahuan Lainnya",
+          judul: "Informasi Kegiatan & Layanan UPTD Puskesmas Sampanahan",
+          gambar: "img/logo-puskesmas.png",
+          isi: "Tuliskan rincian pemberitahuan atau kegiatan layanan tambahan di sini.",
+          catatan: DEFAULT_KONTAK
+        }
+      };
+
+      const jenisSelect = document.getElementById("pmJenisSelect");
+      const aktifToggle = document.getElementById("pmAktifToggle");
+      const statusLabel = document.getElementById("pmStatusLabel");
+      const labelInput = document.getElementById("pmLabelInput");
+      const judulInput = document.getElementById("pmJudulInput");
+      const gambarInput = document.getElementById("pmGambarInput");
+      const fotoFileInput = document.getElementById("pmFotoFile");
+      const editorImgPreview = document.getElementById("pmEditorImgPreview");
+      const btnUnduhFotoKompres = document.getElementById("btnUnduhFotoKompres");
+      const btnHapusFoto = document.getElementById("btnHapusFoto");
+      const btnSimpanFirebase = document.getElementById("btnSimpanFirebase");
+      const fotoInfo = document.getElementById("pmFotoInfo");
+      const isiInput = document.getElementById("pmIsiInput");
+      const catatanInput = document.getElementById("pmCatatanInput");
+      const targetPathText = document.getElementById("pmTargetPathText");
+      const jsonOutput = document.getElementById("pmJsonOutput");
+      const alertBox = document.getElementById("pmStatusAlert");
+
+      const modal = document.getElementById("pmPopupModal");
+      const popupBadge = document.getElementById("pmPopupBadge");
+      const popupJudul = document.getElementById("pmPopupJudul");
+      const popupImg = document.getElementById("pmPopupImg");
+      const popupIsi = document.getElementById("pmPopupIsi");
+      const popupCatatan = document.getElementById("pmPopupCatatan");
+
+      let compressedBlob = null;
+      let compressedFileName = "pemberitahuan-foto.jpg";
+      let previewObjectUrl = null;
+
+      const showAlert = (type, msg) => {
+        if (!alertBox) return;
+        alertBox.className = `alert alert-${type}`;
+        alertBox.style.display = "block";
+        alertBox.textContent = msg;
+      };
+
+      const syncStatusText = () => {
+        if (!statusLabel) return;
+        statusLabel.textContent = aktifToggle.checked
+          ? "Status Pemberitahuan: ON (Aktif)"
+          : "Status Pemberitahuan: OFF (Nonaktif)";
+      };
+
+      const buildPayload = () => ({
+        sumber: jenisSelect.value,
+        aktif: Boolean(aktifToggle.checked),
+        label: labelInput.value.trim(),
+        judul: judulInput.value.trim(),
+        gambar: gambarInput.value.trim(),
+        isi: isiInput.value.trim(),
+        catatan: catatanInput.value.trim(),
+        diperbaruiPada: new Date().toISOString()
+      });
+
+      const syncEditorImagePreview = () => {
+        if (!editorImgPreview) return;
+        const pathVal = gambarInput.value.trim();
+        if (previewObjectUrl) {
+          editorImgPreview.src = previewObjectUrl;
+          editorImgPreview.alt = judulInput.value.trim() || "Pratinjau Foto";
+          editorImgPreview.style.display = "block";
+          return;
+        }
+        if (pathVal) {
+          editorImgPreview.src = pathVal;
+          editorImgPreview.alt = judulInput.value.trim() || "Pratinjau Foto";
+          editorImgPreview.style.display = "block";
+        } else {
+          editorImgPreview.removeAttribute("src");
+          editorImgPreview.style.display = "none";
+        }
+      };
+
+      const refreshOutput = () => {
+        syncStatusText();
+        syncEditorImagePreview();
+        const fileName = jenisSelect.value;
+        if (targetPathText) targetPathText.textContent = `data/${fileName}`;
+        if (jsonOutput) jsonOutput.value = JSON.stringify(buildPayload(), null, 2);
+
+        document.querySelectorAll("[data-preset]").forEach((chip) => {
+          chip.classList.toggle("active", chip.dataset.preset === fileName);
+        });
+      };
+
+      const syncToFirebase = async (silent = false) => {
+        const payload = buildPayload();
+        localStorage.setItem(STORAGE_PREFIX + jenisSelect.value, JSON.stringify(payload));
+        if (!noticeRef) {
+          if (!silent) {
+            showAlert("warning", "Konfigurasi Firebase belum diisi. Data baru tersimpan di browser perangkat ini.");
+          }
+          return false;
+        }
+        try {
+          await set(noticeRef, payload);
+          if (!silent) {
+            showAlert(
+              "success",
+              `Tersimpan ke Firebase (${payload.aktif ? "ON / Aktif" : "OFF / Nonaktif"}). Beranda otomatis mengikuti.`
+            );
+          }
+          return true;
+        } catch (_) {
+          if (!silent) {
+            showAlert("warning", "Gagal mengirim ke Firebase. Periksa koneksi internet atau aturan Realtime Database.");
+          }
+          return false;
+        }
+      };
+
+      const loadDataForFile = async (fileName) => {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+        compressedBlob = null;
+        if (btnUnduhFotoKompres) btnUnduhFotoKompres.disabled = true;
+        if (fotoInfo) fotoInfo.textContent = "Menggunakan gambar bawaan atau jalur di kolom Foto.";
+
+        let merged = { ...(PRESETS[fileName] || PRESETS["lainnya.json"]) };
+
+        if (noticeRef) {
+          try {
+            const snap = await get(noticeRef);
+            if (snap.exists()) {
+              const remoteVal = snap.val();
+              if (remoteVal && remoteVal.sumber === fileName) {
+                merged = { ...merged, ...remoteVal };
+              }
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const localRaw = localStorage.getItem(STORAGE_PREFIX + fileName);
+          if (localRaw) {
+            merged = { ...merged, ...JSON.parse(localRaw) };
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch(`data/${fileName}`, { cache: "no-store" });
+          if (res.ok) {
+            const fileData = await res.json();
+            if (fileData && typeof fileData === "object") {
+              merged = { ...fileData, ...merged };
+            }
+          }
+        } catch (_) {}
+
+        aktifToggle.checked = merged.aktif !== false;
+        labelInput.value = merged.label || "";
+        judulInput.value = merged.judul || "";
+        gambarInput.value = merged.gambar || "";
+        isiInput.value = merged.isi || "";
+        catatanInput.value = merged.catatan || DEFAULT_KONTAK;
+        refreshOutput();
+      };
+
+      const compressImageFile = (file) =>
+        new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxWidth = 1080;
+              let width = img.width;
+              let height = img.height;
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              canvas.toBlob(
+                (blob) => {
+                  if (!blob) return reject(new Error("Gagal mengompres gambar"));
+                  resolve({ blob, width, height });
+                },
+                "image/jpeg",
+                0.82
+              );
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+      document.querySelectorAll("[data-preset]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const target = chip.dataset.preset;
+          if (!target) return;
+          jenisSelect.value = target;
+          loadDataForFile(target);
+        });
+      });
+
+      jenisSelect.addEventListener("change", () => {
+        loadDataForFile(jenisSelect.value);
+      });
+
+      aktifToggle.addEventListener("change", () => {
+        refreshOutput();
+        if (noticeRef) {
+          syncToFirebase(false);
+        }
+      });
+
+      [labelInput, judulInput, gambarInput, isiInput, catatanInput].forEach((el) => {
+        el.addEventListener("input", refreshOutput);
+        el.addEventListener("change", refreshOutput);
+      });
+
+      btnSimpanFirebase.addEventListener("click", () => {
+        syncToFirebase(false);
+      });
+
+      fotoFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const { blob, width, height } = await compressImageFile(file);
+          const slugBase = (jenisSelect.value || "pemberitahuan")
+            .replace(/\.json$/i, "")
+            .replace(/[^a-z0-9-]+/gi, "-")
+            .toLowerCase();
+          compressedFileName = `pm-${slugBase}.jpg`;
+          compressedBlob = blob;
+
+          if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = URL.createObjectURL(blob);
+
+          gambarInput.value = `img/${compressedFileName}`;
+          if (btnUnduhFotoKompres) btnUnduhFotoKompres.disabled = false;
+          const kb = Math.max(1, Math.round(blob.size / 1024));
+          if (fotoInfo) {
+            fotoInfo.textContent = `Siap diunduh: ${compressedFileName} (${width}x${height}px, ~${kb} KB). Unggah ke folder img/.`;
+          }
+          refreshOutput();
+          showAlert("info", `Foto dikompres ke ~${kb} KB. Klik "Unduh Foto Terkompres" untuk menyimpannya ke folder img/.`);
+        } catch (_) {
+          showAlert("warning", "Gagal memproses foto. Coba pilih file gambar lain.");
+        }
+      });
+
+      btnUnduhFotoKompres.addEventListener("click", () => {
+        if (!compressedBlob) return;
+        const url = URL.createObjectURL(compressedBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = compressedFileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showAlert("success", `File gambar ${compressedFileName} diunduh. Unggah ke folder img/ di repository Anda.`);
+      });
+
+      btnHapusFoto.addEventListener("click", () => {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+        compressedBlob = null;
+        fotoFileInput.value = "";
+        gambarInput.value = "";
+        btnUnduhFotoKompres.disabled = true;
+        if (fotoInfo) fotoInfo.textContent = "Foto dikosongkan (modal akan menampilkan teks saja).";
+        refreshOutput();
+      });
+
+      document.getElementById("btnSimpanBrowser").addEventListener("click", () => {
+        const fileName = jenisSelect.value;
+        localStorage.setItem(STORAGE_PREFIX + fileName, JSON.stringify(buildPayload()));
+        showAlert("success", `Pengaturan ${fileName} tersimpan di browser perangkat ini.`);
+      });
+
+      document.getElementById("btnUnduhJson").addEventListener("click", () => {
+        const fileName = jenisSelect.value;
+        const blob = new Blob([jsonOutput.value], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showAlert("success", `File ${fileName} berhasil diunduh. Unggah ke folder data/ di repository Anda.`);
+      });
+
+      document.getElementById("btnSalinJson").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(jsonOutput.value);
+          showAlert("info", `JSON untuk data/${jenisSelect.value} disalin ke clipboard.`);
+        } catch (_) {
+          showAlert("warning", "Gagal menyalin otomatis. Silakan salin manual dari kotak pratinjau JSON.");
+        }
+      });
+
+      const openPopup = () => {
+        const d = buildPayload();
+        popupBadge.textContent = `${d.label || "Pemberitahuan"} • ${d.aktif ? "ON" : "OFF"}`;
+        popupJudul.textContent = d.judul || "Informasi & Pengumuman UPTD Puskesmas Sampanahan";
+        popupIsi.textContent = d.isi || "";
+        popupCatatan.textContent = d.catatan || "";
+
+        if (d.gambar) {
+          popupImg.src = previewObjectUrl || d.gambar;
+          popupImg.alt = d.judul || "Foto Pemberitahuan";
+          popupImg.style.display = "block";
+        } else {
+          popupImg.removeAttribute("src");
+          popupImg.style.display = "none";
+        }
+
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+
+      const closePopup = () => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+      };
+
+      document.getElementById("btnBukaPopup").addEventListener("click", openPopup);
+      document.getElementById("pmPopupClose").addEventListener("click", closePopup);
+      document.getElementById("pmPopupOk").addEventListener("click", closePopup);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePopup();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closePopup();
+      });
+
+      loadDataForFile(jenisSelect.value);
+    })();
+  </script>
+</body>
+</html>
