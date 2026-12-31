@@ -224,7 +224,6 @@
     </div>
   </main>
 
-  <!-- Modal Pop-up Pemberitahuan -->
   <div class="blud-modal-backdrop" id="pmPopupModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmPopupJudul">
     <div class="blud-modal-box">
       <button type="button" class="blud-modal-close" id="pmPopupClose" aria-label="Tutup">&times;</button>
@@ -290,18 +289,17 @@
     import { getDatabase, ref, set, get } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
     const firebaseConfig = {
-      apiKey: 'ISI_API_KEY_FIREBASE',
-      authDomain: 'ISI_PROJECT_ID.firebaseapp.com',
-      databaseURL: 'https://ISI_PROJECT_ID-default-rtdb.firebaseio.com',
-      projectId: 'ISI_PROJECT_ID',
-      storageBucket: 'ISI_PROJECT_ID.appspot.com',
-      messagingSenderId: 'ISI_SENDER_ID',
-      appId: 'ISI_APP_ID'
+      apiKey: "AIzaSyAxw2OLpwE6pR4Piu-vvY-AWEIx3j0Gndk",
+      authDomain: "webpkm-97925.firebaseapp.com",
+      databaseURL: "https://webpkm-97925-default-rtdb.firebaseio.com",
+      projectId: "webpkm-97925",
+      storageBucket: "webpkm-97925.firebasestorage.app",
+      messagingSenderId: "243755841139",
+      appId: "1:243755841139:web:511ab2c6e0457f07b45c06"
     };
 
-    const isFirebaseReady = Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('ISI_'));
-    const db = isFirebaseReady ? getDatabase(initializeApp(firebaseConfig)) : null;
-    const noticeRef = db ? ref(db, 'portal_puskesmas/pemberitahuan') : null;
+    const db = getDatabase(initializeApp(firebaseConfig));
+    const noticeRef = ref(db, 'portal_puskesmas/pemberitahuan');
 
     (function initKelolaPemberitahuan() {
       const STORAGE_PREFIX = "pkm_sampanahan_pm_v1_";
@@ -431,12 +429,6 @@
       const syncToFirebase = async (silent = false) => {
         const payload = buildPayload();
         localStorage.setItem(STORAGE_PREFIX + jenisSelect.value, JSON.stringify(payload));
-        if (!noticeRef) {
-          if (!silent) {
-            showAlert("warning", "Konfigurasi Firebase belum diisi. Data baru tersimpan di browser perangkat ini.");
-          }
-          return false;
-        }
         try {
           await set(noticeRef, payload);
           if (!silent) {
@@ -465,17 +457,15 @@
 
         let merged = { ...(PRESETS[fileName] || PRESETS["lainnya.json"]) };
 
-        if (noticeRef) {
-          try {
-            const snap = await get(noticeRef);
-            if (snap.exists()) {
-              const remoteVal = snap.val();
-              if (remoteVal && remoteVal.sumber === fileName) {
-                merged = { ...merged, ...remoteVal };
-              }
+        try {
+          const snap = await get(noticeRef);
+          if (snap.exists()) {
+            const remoteVal = snap.val();
+            if (remoteVal && remoteVal.sumber === fileName) {
+              merged = { ...merged, ...remoteVal };
             }
-          } catch (_) {}
-        }
+          }
+        } catch (_) {}
 
         try {
           const localRaw = localStorage.getItem(STORAGE_PREFIX + fileName);
@@ -552,9 +542,7 @@
 
       aktifToggle.addEventListener("change", () => {
         refreshOutput();
-        if (noticeRef) {
-          syncToFirebase(false);
-        }
+        syncToFirebase(false);
       });
 
       [labelInput, judulInput, gambarInput, isiInput, catatanInput].forEach((el) => {
